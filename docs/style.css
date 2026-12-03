@@ -3661,3 +3661,7 @@ body:has(.project-dialog[open]) {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
 }
+
+.build-timeline {
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
