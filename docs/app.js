@@ -58,7 +58,7 @@
   // --- Navbar Scroll & Spy ---
   const header = document.querySelector('header');
   const navLinks = document.querySelectorAll('[data-nav-target]');
-  const sections = ['overview', 'video', 'timeline', 'anatomy', 'slides', 'code', 'poster', 'team'];
+  const sections = ['overview', 'video', 'timeline', 'anatomy', 'pid', 'slides', 'code', 'poster', 'team'];
 
   window.addEventListener('scroll', () => {
     if (window.scrollY > 20) {
@@ -121,7 +121,7 @@
       id: "1A",
       title: "4-Potentiometer Gain Tuning Deck",
       stepBadge: "CHALLENGE 1A - POTENTIOMETERS & SPEED CONTROL",
-      body: "The 4 potentiometers map values from 0 to 100 across a 12-bit ADC range of 0 to 4095. Turning the potentiometer clockwise moves the wiper toward the 3.3V rail, increasing the mapped reading. To reverse the direction, swap the outer 3.3V and GND wires on the breadboard or invert the mapping in code using (100 - mapped_reading). Mapped to ESP32-S3 pins: IO1 (Kd), IO2 (Ki), IO3 (Kp), and IO4 (Base Speed).",
+      body: "The 4 potentiometers map values from 0 to 100 across a 12-bit ADC range of 0 to 4095. Turning the potentiometer clockwise moves the wiper toward the 3.3V rail, increasing the mapped reading. Standalone Challenge 1A test pins: IO1 (Kd), IO2 (Ki), IO3 (Kp), and IO4 (Base Speed); in the integrated Challenge 2 robot, they map to IO13 (Base Speed), IO12 (Kp), IO11 (Ki), and IO10 (Kd).",
       images: [
         {
           src: "images/hardware/ch1a_pots_breadboard.png",
@@ -555,10 +555,10 @@ void loop() {
 }`
     },
     {
-      name: "Robot_LineFollower_Template.ino",
+      name: "Updated_line_code.ino",
       label: "Integrated PID line following control algorithm · IO8-IO2, IO10-IO13, IO46",
       code: `/* ============================================================
-   Robot_LineFollower_Template.ino - Challenge 2 Line Following
+   Updated_line_code.ino - Challenge 2 & Track Run Firmware
    UCSD ECE 5 Lab 4 Line Following Robot with PID Control
    Team: Big Hero 6ix (Simar Singh, Gavin Huang, John Barojas, Paresh Prabhu Raj)
    ============================================================ */
@@ -566,7 +566,7 @@ void loop() {
 #include <Arduino.h>
 #include <L298NX2.h>
 
-#define PRINTALLDATA   1   // 0 = untethered run (Slide 12 & 15), 1 = debug
+#define PRINTALLDATA   0   // 0 = untethered ~200 Hz track run, 1 = serial debug
 #define NOMINALSPEED  45   // Base motor speed to overcome gearbox deadband
 
 // Motor Driver: Left (ENA=42, IN1=41, IN2=40), Right (ENB=37, IN3=39, IN4=38)
