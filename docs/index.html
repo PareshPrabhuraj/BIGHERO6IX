@@ -13,18 +13,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <title>Big Hero 6ix - Line Following ECE 5 Robot | UC San Diego ECE 5</title>
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body class="bg-carbon text-cream antialiased">
 
   <!-- Toast Notification Hub -->
-  <div id="toast-container" class="fixed bottom-6 right-6 z-[100] flex flex-col gap-2.5 pointer-events-none"></div>
+  <div id="toast-container" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-[100] flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- Global Sticky Navbar -->
   <header class="fixed inset-x-0 top-0 z-50 transition-all duration-300 border-b border-edge/40 bg-[#050507]/85 backdrop-blur-2xl">
-    <nav class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-6 lg:px-10">
+    <nav aria-label="Project navigation" class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-6 lg:px-10">
       <!-- Big Hero 6ix SVG Logomark -->
-      <button onclick="scrollToSection('overview')" class="flex shrink-0 items-center gap-3 text-left group">
+      <a href="#overview" class="flex shrink-0 items-center gap-3 text-left group">
         <span class="flex items-center gap-3">
           <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true" class="transition-transform duration-300 group-hover:scale-105">
             <defs>
@@ -45,19 +47,14 @@
             BIG&nbsp;HERO&nbsp;<span class="text-cyan">6IX</span>
           </span>
         </span>
-      </button>
+      </a>
 
       <!-- Desktop Nav Anchors: Floating Glass Pill with No-Wrap Links -->
       <div class="hidden items-center gap-1 xl:gap-2 lg:flex rounded-full border border-edge/80 bg-surface/75 p-1.5 backdrop-blur-xl shadow-lg shadow-black/30">
-        <button data-nav-target="overview" onclick="scrollToSection('overview')" class="whitespace-nowrap rounded-full px-3.5 xl:px-4 py-1.5 font-mono text-[11px] xl:text-[11.5px] font-semibold tracking-wider transition-all duration-300 text-mute hover:text-cream hover:bg-white/[0.05]">Overview</button>
-        <button data-nav-target="video" onclick="scrollToSection('video')" class="whitespace-nowrap rounded-full px-3.5 xl:px-4 py-1.5 font-mono text-[11px] xl:text-[11.5px] font-semibold tracking-wider transition-all duration-300 text-mute hover:text-cream hover:bg-white/[0.05]">Video Demo</button>
-        <button data-nav-target="timeline" onclick="scrollToSection('timeline')" class="whitespace-nowrap rounded-full px-3.5 xl:px-4 py-1.5 font-mono text-[11px] xl:text-[11.5px] font-semibold tracking-wider transition-all duration-300 text-mute hover:text-cream hover:bg-white/[0.05]">Timeline</button>
-        <button data-nav-target="anatomy" onclick="scrollToSection('anatomy')" class="whitespace-nowrap rounded-full px-3.5 xl:px-4 py-1.5 font-mono text-[11px] xl:text-[11.5px] font-semibold tracking-wider transition-all duration-300 text-mute hover:text-cream hover:bg-white/[0.05]">Hardware</button>
-        <button data-nav-target="pid" onclick="scrollToSection('pid')" class="whitespace-nowrap rounded-full px-3.5 xl:px-4 py-1.5 font-mono text-[11px] xl:text-[11.5px] font-semibold tracking-wider transition-all duration-300 text-mute hover:text-cream hover:bg-white/[0.05]">PID Control</button>
-        <button data-nav-target="slides" onclick="scrollToSection('slides')" class="whitespace-nowrap rounded-full px-3.5 xl:px-4 py-1.5 font-mono text-[11px] xl:text-[11.5px] font-semibold tracking-wider transition-all duration-300 text-mute hover:text-cream hover:bg-white/[0.05]">Slides</button>
-        <button data-nav-target="code" onclick="scrollToSection('code')" class="whitespace-nowrap rounded-full px-3.5 xl:px-4 py-1.5 font-mono text-[11px] xl:text-[11.5px] font-semibold tracking-wider transition-all duration-300 text-mute hover:text-cream hover:bg-white/[0.05]">Firmware</button>
-        <button data-nav-target="poster" onclick="scrollToSection('poster')" class="whitespace-nowrap rounded-full px-3.5 xl:px-4 py-1.5 font-mono text-[11px] xl:text-[11.5px] font-semibold tracking-wider transition-all duration-300 text-mute hover:text-cream hover:bg-white/[0.05]">Poster</button>
-        <button data-nav-target="team" onclick="scrollToSection('team')" class="whitespace-nowrap rounded-full px-3.5 xl:px-4 py-1.5 font-mono text-[11px] xl:text-[11.5px] font-semibold tracking-wider transition-all duration-300 text-mute hover:text-cream hover:bg-white/[0.05]">Team</button>
+        <a data-nav-target="video" href="#video" class="whitespace-nowrap rounded-full px-3.5 xl:px-4 py-1.5 font-mono text-[11px] xl:text-[11.5px] font-semibold tracking-wider transition-all duration-300 text-mute hover:text-cream hover:bg-white/[0.05]">Demo</a>
+        <a data-nav-target="timeline" href="#timeline" class="whitespace-nowrap rounded-full px-3.5 xl:px-4 py-1.5 font-mono text-[11px] xl:text-[11.5px] font-semibold tracking-wider transition-all duration-300 text-mute hover:text-cream hover:bg-white/[0.05]">Timeline</a>
+        <a data-nav-target="pid" href="#pid" class="whitespace-nowrap rounded-full px-3.5 xl:px-4 py-1.5 font-mono text-[11px] xl:text-[11.5px] font-semibold tracking-wider transition-all duration-300 text-mute hover:text-cream hover:bg-white/[0.05]">Steering</a>
+        <a data-nav-target="poster" href="#poster" class="whitespace-nowrap rounded-full px-3.5 xl:px-4 py-1.5 font-mono text-[11px] xl:text-[11.5px] font-semibold tracking-wider transition-all duration-300 text-mute hover:text-cream hover:bg-white/[0.05]">Poster</a>
       </div>
 
       <!-- Right CTAs -->
@@ -66,39 +63,37 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
           <span>GitHub Repo</span>
         </a>
-        <button id="mobile-menu-toggle" class="rounded-xl border border-edge/80 bg-surface/80 p-2.5 text-cream lg:hidden transition-colors hover:text-cyan" aria-label="Toggle menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
-        </button>
+        <button id="mobile-menu-toggle" type="button" class="section-menu-toggle" aria-expanded="false" aria-controls="mobile-menu">Sections</button>
       </div>
     </nav>
 
     <!-- Mobile Menu Drawer -->
-    <div id="mobile-menu" class="hidden glass border-t border-edge px-6 pb-7 pt-3 space-y-1 lg:hidden">
-      <button onclick="scrollToSection('overview')" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Overview</button>
-      <button onclick="scrollToSection('video')" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Video Demo</button>
-      <button onclick="scrollToSection('timeline')" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Build Timeline</button>
-      <button onclick="scrollToSection('anatomy')" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Hardware Anatomy</button>
-      <button onclick="scrollToSection('pid')" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">PID Control &amp; Tuning</button>
-      <button onclick="scrollToSection('slides')" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Submission Slides</button>
-      <button onclick="scrollToSection('code')" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Embedded Firmware</button>
-      <button onclick="scrollToSection('poster')" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Final Project Poster</button>
-      <button onclick="scrollToSection('team')" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Team Roster</button>
+    <nav id="mobile-menu" class="section-menu hidden glass" aria-label="All sections">
+      <a href="#overview" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Overview</a>
+      <a href="#video" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Demo</a>
+      <a href="#timeline" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Build Timeline</a>
+      <a href="#anatomy" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Hardware</a>
+      <a href="#pid" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Steering</a>
+      <a href="#slides" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Submission Slides</a>
+      <a href="#code" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Firmware</a>
+      <a href="#poster" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Final Project Poster</a>
+      <a href="#team" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Team</a>
       <a href="https://github.com/pitchfork650/BIGHERO6IX" target="_blank" rel="noreferrer" class="mt-4 flex items-center justify-center gap-2 rounded-xl border border-edge bg-surface px-4 py-3 font-mono text-sm font-semibold text-cream">
         GitHub Repo
       </a>
-    </div>
+    </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- HERO SECTION -->
-    <section id="overview" class="relative overflow-hidden pb-28 pt-36 lg:pb-36 lg:pt-48">
+    <section id="overview" tabindex="-1" class="relative overflow-hidden pb-20 pt-36 lg:pb-28 lg:pt-36">
       <div class="pointer-events-none absolute -top-40 left-1/2 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-cyan/[0.055] blur-[130px]"></div>
       <div class="pointer-events-none absolute right-[-180px] top-[340px] h-[420px] w-[420px] rounded-full bg-mint/[0.05] blur-[120px]"></div>
 
-      <div class="mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:px-10">
+      <div class="hero-layout mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:px-10">
         <div>
           <p class="font-mono text-[11px] font-semibold tracking-[0.3em] text-cyan">
-            UC SAN DIEGO · ECE 5 LINE FOLLOWING ROBOT
+            UC San Diego · ECE 5 · Fall 2026
           </p>
 
           <h1 class="mt-6 text-[2.85rem] font-extrabold leading-[1.04] tracking-tight text-cream sm:text-6xl xl:text-[4.75rem]">
@@ -106,88 +101,54 @@
               Big Hero <span class="text-cyan">6ix</span>
             </span>
             <span class="block mt-3 text-xl sm:text-2xl xl:text-[1.85rem] font-medium tracking-tight text-cream/80 font-mono">
-              Line Following ECE 5 Robot
+              Line-following robot
             </span>
           </h1>
 
           <p class="mt-8 max-w-xl text-[15.5px] leading-[1.75] text-mute sm:text-base">
-            Built by Simar Singh, Gavin Huang, John Barojas, and Paresh Prabhu Raj for UC San Diego ECE 5 (Prof. Karcher Morris). Full hardware and firmware integration complete: featuring an integrated 7-photoresistor reflectance comb, 4-potentiometer real-time PID tuning deck, L298N dual H-bridge motor driver, and closed-loop line following control algorithm.
+            We built a robot that follows black tape on a white track. Seven photoresistors read the line, and four knobs let us tune the speed and steering on the robot.
           </p>
 
-          <div class="mt-10 flex flex-wrap items-center gap-4">
-            <button onclick="scrollToSection('video')" class="group flex items-center gap-2.5 rounded-full bg-cyan px-7 py-3.5 text-sm font-bold text-carbon transition-all duration-300 hover:glow-cyan hover:brightness-110">
+          <div class="hero-actions mt-10 flex flex-wrap items-center gap-4">
+            <a href="#video" class="group flex items-center gap-2.5 rounded-full bg-cyan px-7 py-3.5 text-sm font-bold text-carbon transition-all duration-300 hover:glow-cyan hover:brightness-110">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              Watch Video Demo
-            </button>
-            <button onclick="scrollToSection('anatomy')" class="flex items-center gap-2.5 rounded-full border border-edge bg-surface/70 px-7 py-3.5 text-sm font-semibold text-cream transition-all duration-300 hover:border-cyan/40 hover:text-cyan">
+              Watch the demo
+            </a>
+            <a href="#anatomy" class="flex items-center gap-2.5 rounded-full border border-edge bg-surface/70 px-7 py-3.5 text-sm font-semibold text-cream transition-all duration-300 hover:border-cyan/40 hover:text-cyan">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
-              Explore Hardware
-            </button>
-            <button onclick="scrollToSection('slides')" class="flex items-center gap-2.5 rounded-full border border-edge bg-surface/70 px-7 py-3.5 text-sm font-semibold text-cream transition-all duration-300 hover:border-cyan/40 hover:text-cyan">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-              Submission Slides
-            </button>
+              See the hardware
+            </a>
           </div>
         </div>
 
-        <!-- Annotated Robot Showcase Card (Click to Inspect Full Resolution) -->
-        <div id="hero-tilt-card" class="relative transition-transform duration-300 ease-out cursor-pointer" style="perspective: 1200px;" onclick="openImageLightbox('images/robot_annotated.jpg', 'Big Hero 6ix - Annotated Robot Hardware', 'Annotated overhead assembly showing the 6xAA battery pack, 65mm drive wheels, ESP32-S3 DevBoard, DC gearmotors, L298N motor driver, and 3D-printed PLA chassis (7-photoresistor bar and 4 tuning knobs mount on the front breadboard).')">
-          <div class="grain relative overflow-hidden rounded-3xl border border-edge bg-surface shadow-2xl transition-all duration-300 hover:border-cyan/40 hover:glow-cyan group">
-            <div class="relative overflow-hidden bg-carbon/60 flex flex-col justify-between p-6 sm:p-8">
-              <div class="flex items-center justify-between border-b border-edge/60 pb-4">
-                <div class="flex items-center gap-2.5">
-                  <span class="h-2 w-2 rounded-full bg-mint animate-pulse"></span>
-                  <span class="font-mono text-[11px] tracking-wider text-mint uppercase font-semibold">Annotated Robot Assembly</span>
-                </div>
-                <span class="font-mono text-[10px] tracking-widest text-mute">ECE 5 · FALL 2026</span>
-              </div>
-
-              <!-- Annotated Real Robot Photo Container -->
-              <div class="my-auto py-4">
-                <div class="relative overflow-hidden rounded-2xl border border-edge bg-[#08090D] flex items-center justify-center">
-                  <img id="main-robot-photo" src="images/robot_annotated.jpg" alt="Annotated Big Hero 6ix Line Following Robot" class="max-h-80 w-full object-contain p-1.5 transition-transform duration-500 group-hover:scale-[1.03]">
-                </div>
-              </div>
-
-              <div class="border-t border-edge/60 pt-4 flex flex-wrap items-center justify-between gap-2 text-mute text-xs">
-                <span>Click to inspect full annotated hardware view</span>
-                <span class="font-mono text-cyan text-[11px] font-semibold">Team Big Hero 6ix</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Scroll Cue to Video Demonstration -->
-      <div class="mx-auto mt-16 max-w-7xl px-6 text-center lg:mt-24 lg:px-10">
-        <button onclick="scrollToSection('video')" class="mx-auto flex flex-col items-center gap-2 text-mute transition-colors hover:text-cyan">
-          <span class="font-mono text-[10px] tracking-[0.3em]">WATCH VIDEO DEMONSTRATION</span>
-          <svg class="animate-bounce" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"></path></svg>
+        <button type="button" class="robot-preview" aria-haspopup="dialog"
+          onclick="openImageLightbox('images/robot_annotated.jpg', 'Annotated robot photo', 'Overhead view of the battery pack, drive wheels, ESP32-S3, gearmotors, L298N driver, and printed chassis.')">
+          <img id="main-robot-photo" src="images/robot_annotated.jpg" alt="Top view of the robot with labeled parts">
+          <span>Enlarge annotated photo</span>
         </button>
       </div>
+
     </section>
 
     <!-- CHALLENGE 3 VIDEO DEMONSTRATION SECTION -->
-    <section id="video" class="relative py-20 lg:py-28 border-t border-edge/60 bg-gradient-to-b from-carbon to-[#08090D]">
+    <section id="video" tabindex="-1" class="relative py-20 lg:py-28 border-t border-edge/60 bg-gradient-to-b from-carbon to-[#08090D]">
       <div class="mx-auto max-w-7xl px-6 lg:px-10">
         <div class="flex flex-col items-center text-center max-w-3xl mx-auto">
-          <p class="font-mono text-[11px] font-semibold tracking-[0.3em] text-cyan">CHALLENGE 3</p>
-          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl">Line Following Demonstration</h2>
-          <p class="mt-3 text-sm sm:text-base text-mute">Big Hero 6ix autonomously navigating the line track.</p>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl">Challenge 3 demo</h2>
         </div>
 
         <div class="mt-10 mx-auto max-w-md sm:max-w-lg">
           <div class="grain relative overflow-hidden rounded-3xl border border-edge/80 bg-surface/90 shadow-2xl p-4 sm:p-5 transition-all duration-300 hover:border-cyan/40">
             <div class="relative overflow-hidden rounded-2xl bg-black border border-edge/60 aspect-[9/16] max-h-[640px] flex items-center justify-center">
-              <video id="main-challenge-video" src="media/robot_line_following.mp4" class="h-full w-full object-contain" controls playsinline preload="metadata" poster="media/robot_line_following_poster.jpg">
+              <video id="main-challenge-video" aria-label="Challenge 3 robot demonstration" class="h-full w-full object-contain" controls playsinline preload="metadata" poster="media/robot_line_following_poster.jpg">
                 <source src="media/robot_line_following.mp4" type="video/mp4">
                 Your browser does not support HTML5 video playback.
               </video>
             </div>
             <div class="mt-3.5 text-center">
-              <a href="media/robot_line_following.mp4" target="_blank" download="BigHero6ix_LineFollowing_Challenge3.mp4" class="inline-flex items-center gap-1.5 font-mono text-[11.5px] text-mute transition-colors hover:text-cyan">
+              <a href="media/robot_line_following.mp4" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-mono text-[11.5px] text-mute transition-colors hover:text-cyan">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                Direct Video Link
+                Open the MP4
               </a>
             </div>
           </div>
@@ -196,77 +157,74 @@
     </section>
 
     <!-- SUBSYSTEM PROTOTYPING TIMELINE -->
-    <section id="timeline" class="relative py-28 lg:py-36">
+    <section id="timeline" tabindex="-1" class="relative py-20 lg:py-28">
       <div class="mx-auto max-w-7xl px-6 lg:px-10">
         <div class="flex max-w-3xl flex-col items-start">
-          <p class="font-mono text-[11px] font-semibold tracking-[0.3em] text-cyan">SUBSYSTEM PROTOTYPING</p>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-5xl">Build Timeline - Challenges 1A through 3</h2>
-          <p class="mt-5 text-[15.5px] leading-relaxed text-mute sm:text-base">Lab progress across ECE 5: subsystem prototyping through Challenges 1A-1D, culminating in full hardware and firmware integration for Challenges 2 and 3 line following.</p>
+          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-5xl">Build timeline</h2>
         </div>
 
         <div class="mt-16 grid gap-10 lg:grid-cols-[340px_1fr]">
           <!-- Rail Selection Buttons -->
           <div class="flex gap-3.5 overflow-x-auto pb-3 lg:flex-col lg:overflow-visible lg:pb-0 lg:space-y-3.5">
-            <button data-timeline-btn onclick="selectTimelineStep(0)" class="group relative flex min-w-[240px] items-center gap-4 rounded-2xl border p-5 text-left transition-all duration-300 lg:min-w-0 border-cyan/40 bg-surface glow-cyan">
+            <button data-timeline-btn aria-pressed="true" onclick="selectTimelineStep(0)" class="group relative flex min-w-[240px] items-center gap-4 rounded-2xl border p-5 text-left transition-all duration-300 lg:min-w-0 border-cyan/40 bg-surface glow-cyan">
               <span class="timeline-step-num font-mono text-sm font-bold text-cyan">1A</span>
-              <span class="flex-1 text-[13.5px] font-semibold leading-snug text-cream">4-Potentiometer Tuning Deck</span>
+              <span class="flex-1 text-[13.5px] font-semibold leading-snug text-cream">Tuning knobs</span>
               <svg class="timeline-chevron shrink-0 text-cyan opacity-100" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
-            <button data-timeline-btn onclick="selectTimelineStep(1)" class="group relative flex min-w-[240px] items-center gap-4 rounded-2xl border p-5 text-left transition-all duration-300 lg:min-w-0 border-edge bg-surface/50 hover:border-cyan/25">
+            <button data-timeline-btn aria-pressed="false" onclick="selectTimelineStep(1)" class="group relative flex min-w-[240px] items-center gap-4 rounded-2xl border p-5 text-left transition-all duration-300 lg:min-w-0 border-edge bg-surface/50 hover:border-cyan/25">
               <span class="timeline-step-num font-mono text-sm font-bold text-mute">1B</span>
-              <span class="flex-1 text-[13.5px] font-semibold leading-snug text-mute group-hover:text-cream">7-Photoresistor Sensor Bar</span>
+              <span class="flex-1 text-[13.5px] font-semibold leading-snug text-mute group-hover:text-cream">Line sensors</span>
               <svg class="timeline-chevron shrink-0 text-cyan opacity-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
-            <button data-timeline-btn onclick="selectTimelineStep(2)" class="group relative flex min-w-[240px] items-center gap-4 rounded-2xl border p-5 text-left transition-all duration-300 lg:min-w-0 border-edge bg-surface/50 hover:border-cyan/25">
+            <button data-timeline-btn aria-pressed="false" onclick="selectTimelineStep(2)" class="group relative flex min-w-[240px] items-center gap-4 rounded-2xl border p-5 text-left transition-all duration-300 lg:min-w-0 border-edge bg-surface/50 hover:border-cyan/25">
               <span class="timeline-step-num font-mono text-sm font-bold text-mute">1C</span>
-              <span class="flex-1 text-[13.5px] font-semibold leading-snug text-mute group-hover:text-cream">L298N Motor Driver</span>
+              <span class="flex-1 text-[13.5px] font-semibold leading-snug text-mute group-hover:text-cream">Motor driver</span>
               <svg class="timeline-chevron shrink-0 text-cyan opacity-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
-            <button data-timeline-btn onclick="selectTimelineStep(3)" class="group relative flex min-w-[240px] items-center gap-4 rounded-2xl border p-5 text-left transition-all duration-300 lg:min-w-0 border-edge bg-surface/50 hover:border-cyan/25">
+            <button data-timeline-btn aria-pressed="false" onclick="selectTimelineStep(3)" class="group relative flex min-w-[240px] items-center gap-4 rounded-2xl border p-5 text-left transition-all duration-300 lg:min-w-0 border-edge bg-surface/50 hover:border-cyan/25">
               <span class="timeline-step-num font-mono text-sm font-bold text-mute">1D</span>
-              <span class="flex-1 text-[13.5px] font-semibold leading-snug text-mute group-hover:text-cream">Onshape CAD Chassis</span>
+              <span class="flex-1 text-[13.5px] font-semibold leading-snug text-mute group-hover:text-cream">Printed chassis</span>
               <svg class="timeline-chevron shrink-0 text-cyan opacity-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
-            <button data-timeline-btn onclick="selectTimelineStep(4)" class="group relative flex min-w-[240px] items-center gap-4 rounded-2xl border p-5 text-left transition-all duration-300 lg:min-w-0 border-edge bg-surface/50 hover:border-cyan/25">
+            <button data-timeline-btn aria-pressed="false" onclick="selectTimelineStep(4)" class="group relative flex min-w-[240px] items-center gap-4 rounded-2xl border p-5 text-left transition-all duration-300 lg:min-w-0 border-edge bg-surface/50 hover:border-cyan/25">
               <span class="timeline-step-num font-mono text-sm font-bold text-mute">2</span>
-              <span class="flex-1 text-[13.5px] font-semibold leading-snug text-mute group-hover:text-cream">Challenge 2: Line Following</span>
+              <span class="flex-1 text-[13.5px] font-semibold leading-snug text-mute group-hover:text-cream">Assembling the robot</span>
               <svg class="timeline-chevron shrink-0 text-cyan opacity-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
-            <button data-timeline-btn onclick="selectTimelineStep(5)" class="group relative flex min-w-[240px] items-center gap-4 rounded-2xl border p-5 text-left transition-all duration-300 lg:min-w-0 border-edge bg-surface/50 hover:border-cyan/25">
+            <button data-timeline-btn aria-pressed="false" onclick="selectTimelineStep(5)" class="group relative flex min-w-[240px] items-center gap-4 rounded-2xl border p-5 text-left transition-all duration-300 lg:min-w-0 border-edge bg-surface/50 hover:border-cyan/25">
               <span class="timeline-step-num font-mono text-sm font-bold text-mute">3</span>
-              <span class="flex-1 text-[13.5px] font-semibold leading-snug text-mute group-hover:text-cream">Challenge 3: Video Demonstration</span>
+              <span class="flex-1 text-[13.5px] font-semibold leading-snug text-mute group-hover:text-cream">Line-following test</span>
               <svg class="timeline-chevron shrink-0 text-cyan opacity-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
           </div>
 
           <!-- Detail Panel -->
           <div class="card-surface grain relative min-h-[400px] overflow-hidden rounded-3xl p-8 sm:p-12 lg:p-12">
-            <span id="timeline-watermark" class="pointer-events-none absolute -right-4 -top-10 select-none text-[11rem] font-black leading-none text-white/[0.035] sm:text-[15rem]">1A</span>
             
             <div class="flex flex-col gap-8">
               <!-- Top Narrative Block -->
               <div class="max-w-3xl">
-                <h3 id="timeline-title" class="text-2xl font-bold tracking-tight text-cream sm:text-3xl">4-Potentiometer Tuning Deck</h3>
-                <p id="timeline-body" class="mt-4 text-[14.5px] leading-relaxed text-mute">The 4 potentiometers map values from 0 to 100 across a 12-bit ADC range of 0 to 4095. Turning the potentiometer clockwise moves the wiper toward the 3.3V rail, increasing the mapped reading. Standalone Challenge 1A test pins: IO1 (Kd), IO2 (Ki), IO3 (Kp), and IO4 (Base Speed); in the integrated Challenge 2 robot, they map to IO13 (Base Speed), IO12 (Kp), IO11 (Ki), and IO10 (Kd).</p>
+                <h3 id="timeline-title" class="text-2xl font-bold tracking-tight text-cream sm:text-3xl">Tuning knobs</h3>
+                <p id="timeline-body" class="mt-4 text-[14.5px] leading-relaxed text-mute">We tested four knobs on a breadboard. One sets the base speed. The other three adjust how the robot steers.</p>
               </div>
 
               <!-- Bottom Image Gallery -->
               <div id="timeline-images" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <!-- Dynamically populated by app.js selectTimelineStep -->
-                <div class="group relative overflow-hidden rounded-2xl border border-edge bg-carbon/80 transition-all duration-300 hover:border-cyan/40 cursor-pointer" onclick="openImageLightbox('images/hardware/ch1a_pots_breadboard.png', 'Breadboard Hardware Build', '4-potentiometer tuning deck wired to ESP32-S3 DevBoard on breadboard.')">
+                <div role="button" tabindex="0" aria-haspopup="dialog" class="group relative overflow-hidden rounded-2xl border border-edge bg-carbon/80 transition-all duration-300 hover:border-cyan/40 cursor-pointer" onclick="openImageLightbox('images/hardware/ch1a_pots_breadboard.png', 'Breadboard', '4-potentiometer tuning deck wired to ESP32-S3 DevBoard on breadboard.')">
                   <div class="relative h-48 sm:h-56 bg-[#08090D] flex items-center justify-center p-4 overflow-hidden">
-                    <img src="images/hardware/ch1a_pots_breadboard.png" alt="Breadboard Build" class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]">
+                    <img loading="lazy" decoding="async" src="images/hardware/ch1a_pots_breadboard.png" alt="Breadboard Build" class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]">
                   </div>
                   <div class="p-4 border-t border-edge/60 bg-surface/50">
-                    <p class="text-[13px] font-bold text-cream">Breadboard Hardware Build</p>
+                    <p class="text-[13px] font-bold text-cream">Breadboard</p>
                   </div>
                 </div>
-                <div class="group relative overflow-hidden rounded-2xl border border-edge bg-carbon/80 transition-all duration-300 hover:border-cyan/40 cursor-pointer" onclick="openImageLightbox('images/hardware/ch1a_pots_schematic.png', 'Circuit Wiring Schematic', 'Potentiometer pinout schematic showing wiper lines to IO1-IO4 and 3.3V / GND rails.')">
+                <div role="button" tabindex="0" aria-haspopup="dialog" class="group relative overflow-hidden rounded-2xl border border-edge bg-carbon/80 transition-all duration-300 hover:border-cyan/40 cursor-pointer" onclick="openImageLightbox('images/hardware/ch1a_pots_schematic.png', 'Wiring diagram', 'Potentiometer pinout schematic showing wiper lines to IO1-IO4 and 3.3V / GND rails.')">
                   <div class="relative h-48 sm:h-56 bg-[#08090D] flex items-center justify-center p-4 overflow-hidden">
-                    <img src="images/hardware/ch1a_pots_schematic.png" alt="Wiring Schematic" class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]">
+                    <img loading="lazy" decoding="async" src="images/hardware/ch1a_pots_schematic.png" alt="Wiring Schematic" class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]">
                   </div>
                   <div class="p-4 border-t border-edge/60 bg-surface/50">
-                    <p class="text-[13px] font-bold text-cream">Circuit Wiring Schematic</p>
+                    <p class="text-[13px] font-bold text-cream">Wiring diagram</p>
                   </div>
                 </div>
               </div>
@@ -277,68 +235,66 @@
     </section>
 
     <!-- HARDWARE ANATOMY BENTO GRID -->
-    <section id="anatomy" class="relative py-28 lg:py-36">
+    <section id="anatomy" tabindex="-1" class="relative py-20 lg:py-28">
       <div class="pointer-events-none absolute left-[-200px] top-1/3 h-[480px] w-[480px] rounded-full bg-cyan/[0.04] blur-[130px]"></div>
       <div class="mx-auto max-w-7xl px-6 lg:px-10">
         <div class="flex max-w-3xl flex-col items-start">
-          <p class="font-mono text-[11px] font-semibold tracking-[0.3em] text-cyan">HARDWARE OVERVIEW</p>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-5xl">Robot Subsystems</h2>
-          <p class="mt-5 text-[15.5px] leading-relaxed text-mute sm:text-base">Overview of the microcontroller, photoresistor sensor array, motor driver, tuning potentiometers, and 3D-printed chassis.</p>
+          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-5xl">Robot hardware</h2>
         </div>
 
         <div class="mt-16 grid grid-cols-1 gap-6 md:grid-cols-12 lg:gap-8">
           <!-- Card 1: ESP32-S3 -->
-          <button onclick="openBentoModal('esp32')" class="card-surface group relative overflow-hidden rounded-3xl text-left md:col-span-7 flex flex-col justify-between border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan">
+          <button type="button" aria-haspopup="dialog" onclick="openBentoModal('esp32')" class="card-surface group relative overflow-hidden rounded-3xl text-left md:col-span-7 flex flex-col justify-between border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan">
             <div class="relative overflow-hidden h-80 sm:h-96 w-full bg-[#08090D] flex items-center justify-center p-6">
-              <img src="images/hardware/esp32_devboard_pinout.png" alt="ESP32-S3 Microcontroller Board" class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]">
+              <img loading="lazy" decoding="async" src="images/hardware/esp32_devboard_pinout.png" alt="ESP32-S3" class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]">
             </div>
             <div class="relative border-t border-edge/60 bg-surface/90 p-7 sm:p-8">
-              <h3 class="text-xl font-bold tracking-tight text-cream">ESP32-S3 Microcontroller Board</h3>
-              <p class="mt-2 text-[13.5px] text-mute leading-relaxed">ESP32-S3 microcontroller with 12-bit ADC and USB serial communication</p>
+              <h3 class="text-xl font-bold tracking-tight text-cream">ESP32-S3</h3>
+              <p class="mt-2 text-[13.5px] text-mute leading-relaxed">Reads the sensors and tells the motors how fast to turn.</p>
             </div>
           </button>
 
-          <!-- Card 2: 7-Photoresistor Sensor Array -->
-          <button onclick="openBentoModal('comb')" class="card-surface group relative overflow-hidden rounded-3xl text-left md:col-span-5 flex flex-col justify-between border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan">
+          <!-- Card 2: Line sensors -->
+          <button type="button" aria-haspopup="dialog" onclick="openBentoModal('comb')" class="card-surface group relative overflow-hidden rounded-3xl text-left md:col-span-5 flex flex-col justify-between border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan">
             <div class="relative overflow-hidden h-80 sm:h-96 w-full bg-[#08090D] flex items-center justify-center p-6">
-              <img src="images/hardware/ch1b_ldr_breadboard.png" alt="7-Photoresistor Sensor Array" class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]">
+              <img loading="lazy" decoding="async" src="images/hardware/ch1b_ldr_breadboard.png" alt="Line sensors" class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]">
             </div>
             <div class="relative border-t border-edge/60 bg-surface/90 p-7 sm:p-8">
-              <h3 class="text-xl font-bold tracking-tight text-cream">7-Photoresistor Sensor Array</h3>
-              <p class="mt-2 text-[13.5px] text-mute leading-relaxed">7-channel optical reflectance array with 10k Ohm voltage dividers</p>
+              <h3 class="text-xl font-bold tracking-tight text-cream">Line sensors</h3>
+              <p class="mt-2 text-[13.5px] text-mute leading-relaxed">Seven light sensors tell the robot where the tape is.</p>
             </div>
           </button>
 
-          <!-- Card 3: L298N Motor Driver -->
-          <button onclick="openBentoModal('l298n')" class="card-surface group relative overflow-hidden rounded-3xl text-left md:col-span-5 flex flex-col justify-between border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan">
+          <!-- Card 3: Motor driver -->
+          <button type="button" aria-haspopup="dialog" onclick="openBentoModal('l298n')" class="card-surface group relative overflow-hidden rounded-3xl text-left md:col-span-5 flex flex-col justify-between border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan">
             <div class="relative overflow-hidden h-80 sm:h-96 w-full bg-[#08090D] flex items-center justify-center p-6">
-              <img src="images/hardware/ch1c_l298n_wired.png" alt="L298N Dual H-Bridge Driver" class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]">
+              <img loading="lazy" decoding="async" src="images/hardware/ch1c_l298n_wired.png" alt="L298N Dual H-Bridge Driver" class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]">
             </div>
             <div class="relative border-t border-edge/60 bg-surface/90 p-7 sm:p-8">
-              <h3 class="text-xl font-bold tracking-tight text-cream">L298N Dual H-Bridge Motor Driver</h3>
-              <p class="mt-2 text-[13.5px] text-mute leading-relaxed">Bi-directional DC motor control with separate 9V battery power</p>
+              <h3 class="text-xl font-bold tracking-tight text-cream">L298N motor driver</h3>
+              <p class="mt-2 text-[13.5px] text-mute leading-relaxed">Controls both motors using power from the battery pack.</p>
             </div>
           </button>
 
           <!-- Card 4: 4-Channel Analog Potentiometer Bank -->
-          <button onclick="openBentoModal('pots')" class="card-surface group relative overflow-hidden rounded-3xl text-left md:col-span-7 flex flex-col justify-between border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan">
+          <button type="button" aria-haspopup="dialog" onclick="openBentoModal('pots')" class="card-surface group relative overflow-hidden rounded-3xl text-left md:col-span-7 flex flex-col justify-between border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan">
             <div class="relative overflow-hidden h-80 sm:h-96 w-full bg-[#08090D] flex items-center justify-center p-6">
-              <img src="images/hardware/ch1a_pots_breadboard.png" alt="4-Channel Tuning Deck" class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]">
+              <img loading="lazy" decoding="async" src="images/hardware/ch1a_pots_breadboard.png" alt="4-Channel Tuning Deck" class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]">
             </div>
             <div class="relative border-t border-edge/60 bg-surface/90 p-7 sm:p-8">
-              <h3 class="text-xl font-bold tracking-tight text-cream">4-Potentiometer Gain Tuning Deck</h3>
-              <p class="mt-2 text-[13.5px] text-mute leading-relaxed">4-channel potentiometer deck for real-time speed and gain calibration</p>
+              <h3 class="text-xl font-bold tracking-tight text-cream">Tuning knobs</h3>
+              <p class="mt-2 text-[13.5px] text-mute leading-relaxed">Adjust speed and steering without uploading new code.</p>
             </div>
           </button>
 
-          <!-- Card 5: 3D-Printed Chassis & Power Assembly -->
-          <button onclick="openBentoModal('frame')" class="card-surface group relative overflow-hidden rounded-3xl text-left md:col-span-12 flex flex-col justify-between border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan">
+          <!-- Card 5: Printed chassis -->
+          <button type="button" aria-haspopup="dialog" onclick="openBentoModal('frame')" class="card-surface group relative overflow-hidden rounded-3xl text-left md:col-span-12 flex flex-col justify-between border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan">
             <div class="relative overflow-hidden h-96 sm:h-[440px] w-full bg-[#08090D] flex items-center justify-center p-6">
-              <img src="images/hardware/ch1d_onshape_slot.png" alt="Onshape 3D CAD Chassis" class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]">
+              <img loading="lazy" decoding="async" src="images/hardware/ch1d_onshape_slot.png" alt="Onshape 3D CAD Chassis" class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]">
             </div>
             <div class="relative border-t border-edge/60 bg-surface/90 p-7 sm:p-8">
-              <h3 class="text-xl font-bold tracking-tight text-cream">3D-Printed Chassis & Power Assembly</h3>
-              <p class="mt-2 text-[13.5px] text-mute leading-relaxed">Custom 6×AA 9V battery bay, front ball caster, and integrated ESP32 mounting slot</p>
+              <h3 class="text-xl font-bold tracking-tight text-cream">Printed chassis</h3>
+              <p class="mt-2 text-[13.5px] text-mute leading-relaxed">Holds the board, battery pack, and front caster.</p>
             </div>
           </button>
         </div>
@@ -346,112 +302,95 @@
     </section>
 
     <!-- PID CONTROL & TRACK TUNING STRATEGY -->
-    <section id="pid" class="relative py-28 lg:py-36 border-t border-edge/60 bg-gradient-to-b from-carbon to-[#08090D]">
+    <section id="pid" tabindex="-1" class="relative py-20 lg:py-28 border-t border-edge/60 bg-gradient-to-b from-carbon to-[#08090D]">
       <div class="mx-auto max-w-7xl px-6 lg:px-10">
         <div class="flex max-w-3xl flex-col items-start">
-          <p class="font-mono text-[11px] font-semibold tracking-[0.3em] text-cyan">CLOSED-LOOP CONTROL</p>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-5xl">PID Control &amp; Track Tuning</h2>
-          <p class="mt-5 text-[15.5px] leading-relaxed text-mute sm:text-base">On startup, the ESP32-S3 averages 20 white-paper readings and 20 black-tape readings per photoresistor so all seven sensors normalize from 0 to 100 under any room lighting. The firmware finds the darkest sensor, computes a 3-sensor weighted position error relative to center (3.0), and adjusts left and right motor PWM at roughly 200 Hz (with serial debug prints disabled).</p>
+          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-5xl">How the robot steers</h2>
+          <p class="mt-5 text-[15.5px] leading-relaxed text-mute sm:text-base">At startup, we show the sensors white paper and black tape. The code uses those readings to locate the tape under the robot. A PID controller then speeds up one wheel and slows down the other to steer back toward the line.</p>
         </div>
 
         <div class="mt-14 grid gap-6 md:grid-cols-3 lg:gap-8">
           <div class="card-surface rounded-3xl border border-edge p-7">
-            <p class="font-mono text-[11px] font-bold tracking-[0.22em] text-cyan">PROPORTIONAL (Kp)</p>
-            <h3 class="mt-3 text-lg font-bold text-cream">Immediate Steering Strength</h3>
-            <p class="mt-3 text-[13.5px] leading-relaxed text-mute">Scaled directly from the Kp knob (<code class="font-mono text-cream">kP = kPRead * 1.0</code>). Sets how hard the robot turns back toward the tape as the error grows. Too low causes wide drift on turns; too high causes side-to-side oscillation.</p>
+            <h3 class="mt-3 text-lg font-bold text-cream">Proportional (Kp)</h3>
+            <p class="mt-3 text-[13.5px] leading-relaxed text-mute">Turns the robot back toward the tape. The farther it drifts, the harder it turns.</p>
           </div>
           <div class="card-surface rounded-3xl border border-edge p-7">
-            <p class="font-mono text-[11px] font-bold tracking-[0.22em] text-mint">INTEGRAL (Ki)</p>
-            <h3 class="mt-3 text-lg font-bold text-cream">Steady-State Bias Trim</h3>
-            <p class="mt-3 text-[13.5px] leading-relaxed text-mute">Scaled gently (<code class="font-mono text-cream">kI = kIRead * 0.001</code>) with anti-windup clamping to <code class="font-mono text-cream">[-5, 5]</code> and automatic zero-reset when <code class="font-mono text-cream">|error| &lt; 0.2</code>, correcting slight left/right motor mismatch without runaway turns.</p>
+            <h3 class="mt-3 text-lg font-bold text-cream">Integral (Ki)</h3>
+            <p class="mt-3 text-[13.5px] leading-relaxed text-mute">Adds a correction if the robot keeps drifting to the same side.</p>
           </div>
           <div class="card-surface rounded-3xl border border-edge p-7">
-            <p class="font-mono text-[11px] font-bold tracking-[0.22em] text-cyan">DERIVATIVE (Kd)</p>
-            <h3 class="mt-3 text-lg font-bold text-cream">Turn Damping &amp; Stability</h3>
-            <p class="mt-3 text-[13.5px] leading-relaxed text-mute">Scaled as <code class="font-mono text-cream">kD = kDRead * 0.15</code> on <code class="font-mono text-cream">(error - lasterror)</code>. Reacts to how fast the line is moving away from center, damping overshoot so the robot settles smoothly after curves.</p>
+            <h3 class="mt-3 text-lg font-bold text-cream">Derivative (Kd)</h3>
+            <p class="mt-3 text-[13.5px] leading-relaxed text-mute">Responds to how quickly the robot moves toward or away from the tape. This helps steady the turns.</p>
           </div>
         </div>
 
-        <div class="mt-8 grid gap-6 md:grid-cols-3 lg:gap-8">
-          <div class="rounded-3xl border border-edge/80 bg-surface/60 p-6">
-            <p class="font-mono text-[10.5px] font-bold tracking-[0.2em] text-mint">DRAG RACE STRATEGY</p>
-            <p class="mt-2.5 text-[13px] leading-relaxed text-mute">Raise the Base Speed knob for straight-line pace, keep Kp moderate so minor sensor noise does not jerk the chassis, increase Kd to damp high-speed weaving, and keep Ki near zero.</p>
-          </div>
-          <div class="rounded-3xl border border-edge/80 bg-surface/60 p-6">
-            <p class="font-mono text-[10.5px] font-bold tracking-[0.2em] text-mint">FREQUENCY SWEEP STRATEGY</p>
-            <p class="mt-2.5 text-[13px] leading-relaxed text-mute">Lower Base Speed for tighter S-curves, raise Kp and Kd together for sharper turn-in without overshoot, and rely on last-valid-error latching (&plusmn;3.0) to recover if the robot briefly leaves the tape.</p>
-          </div>
-          <div class="rounded-3xl border border-edge/80 bg-surface/60 p-6">
-            <p class="font-mono text-[10.5px] font-bold tracking-[0.2em] text-mint">LOOP TRACK STRATEGY</p>
-            <p class="mt-2.5 text-[13px] leading-relaxed text-mute">Balance Base Speed with moderate Kp and Kd for repeatable cornering lap after lap, ensuring <code class="font-mono text-cream">PRINTALLDATA 0</code> is set so the control loop runs at full ~200 Hz speed.</p>
-          </div>
+        <div class="mt-8 max-w-3xl">
+          <h3 class="text-lg font-bold text-cream">What changed in testing</h3>
+          <p class="mt-3 leading-relaxed text-mute">The robot reacted late in corners when it was printing debug messages. Turning those messages off helped it respond sooner. We also adjusted how hard it turned so it wobbled less on the bends.</p>
         </div>
       </div>
     </section>
 
     <!-- COURSE SUBMISSION SLIDE DECK (CHALLENGES 1A TO 1D) -->
-    <section id="slides" class="relative py-28 lg:py-36">
+    <section id="slides" tabindex="-1" class="relative py-20 lg:py-28">
       <div class="pointer-events-none absolute right-[-150px] top-1/4 h-[420px] w-[420px] rounded-full bg-mint/[0.04] blur-[120px]"></div>
       <div class="mx-auto max-w-7xl px-6 lg:px-10">
         <div class="flex max-w-3xl flex-col items-start">
-          <p class="font-mono text-[11px] font-semibold tracking-[0.3em] text-cyan">PROJECT PRESENTATION</p>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-5xl">Official Submission Slide Deck</h2>
-          <p class="mt-5 text-[15.5px] leading-relaxed text-mute sm:text-base">The complete five-slide project presentation submitted for Lab 4 in ECE 5: Making, Breaking, Hacking Stuff. Click any slide to inspect the circuit schematics, breadboard wiring, and Onshape 3D CAD chassis models.</p>
+          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-5xl">Lab 4 slides</h2>
         </div>
 
         <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           <!-- Slide 1: Team Roster -->
-          <div class="card-surface group relative overflow-hidden rounded-3xl cursor-pointer border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan" onclick="openImageLightbox('images/slides/slide_1_roster.png', 'Slide 1: Team & Lab Section Roster', 'Simar Singh, Gavin Huang, John Barojas, Paresh Prabhu Raj · ECE 5 - UC San Diego')">
+          <div role="button" tabindex="0" aria-haspopup="dialog" class="card-surface group relative overflow-hidden rounded-3xl cursor-pointer border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan" onclick="openImageLightbox('images/slides/slide_1_roster.png', 'Slide 1: Team roster', 'Simar Singh, Gavin Huang, John Barojas, Paresh Prabhu Raj · ECE 5 - UC San Diego')">
             <div class="relative aspect-video overflow-hidden bg-carbon/70">
-              <img src="images/slides/slide_1_roster.png" alt="Slide 1: Team Roster" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+              <img loading="lazy" decoding="async" src="images/slides/slide_1_roster.png" alt="Slide 1: Team Roster" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
                           </div>
             <div class="p-6">
-              <h3 class="text-base font-bold text-cream">Lab 4: Robotics Roster</h3>
-              <p class="mt-2 text-xs text-mute leading-relaxed">Simar Singh, Gavin Huang, John Barojas, Paresh Prabhu Raj</p>
+              <h3 class="text-base font-bold text-cream">Team roster</h3>
             </div>
           </div>
 
           <!-- Slide 2: Objective -->
-          <div class="card-surface group relative overflow-hidden rounded-3xl cursor-pointer border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan" onclick="openImageLightbox('images/slides/slide_2_objective.png', 'Slide 2: Lab 4 Objective & Overview', 'Design, wire, program, and calibrate a two-wheel drive robot to track a black electrical tape line on white track surfaces.')">
+          <div role="button" tabindex="0" aria-haspopup="dialog" class="card-surface group relative overflow-hidden rounded-3xl cursor-pointer border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan" onclick="openImageLightbox('images/slides/slide_2_objective.png', 'Slide 2: Project goal', 'Design, wire, program, and calibrate a two-wheel drive robot to track a black electrical tape line on white track surfaces.')">
             <div class="relative aspect-video overflow-hidden bg-carbon/70">
-              <img src="images/slides/slide_2_objective.png" alt="Slide 2: Objective" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+              <img loading="lazy" decoding="async" src="images/slides/slide_2_objective.png" alt="Slide 2: Objective" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
                           </div>
             <div class="p-6">
-              <h3 class="text-base font-bold text-cream">Objective & Track Scope</h3>
-              <p class="mt-2 text-xs text-mute leading-relaxed">Two-wheel drive line tracking across loop, sweep, and drag tracks</p>
+              <h3 class="text-base font-bold text-cream">Project goal</h3>
+              <p class="mt-2 text-xs text-mute leading-relaxed">Build a robot that can follow the line on all three tracks.</p>
             </div>
           </div>
 
           <!-- Slide 3: Challenges 1A & 1B -->
-          <div class="card-surface group relative overflow-hidden rounded-3xl cursor-pointer border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan" onclick="openImageLightbox('images/slides/slide_3_ch1a_1b.png', 'Slide 3: Challenges 1A & 1B - Potentiometers & Photoresistors', 'Wiring schematics and breadboard builds for the 4-potentiometer tuning deck and 7-photoresistor optical reflectance array.')">
+          <div role="button" tabindex="0" aria-haspopup="dialog" class="card-surface group relative overflow-hidden rounded-3xl cursor-pointer border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan" onclick="openImageLightbox('images/slides/slide_3_ch1a_1b.png', 'Slide 3: Knobs and line sensors', 'Breadboard photos and wiring diagrams for the knobs and line sensors.')">
             <div class="relative aspect-video overflow-hidden bg-carbon/70">
-              <img src="images/slides/slide_3_ch1a_1b.png" alt="Slide 3: Challenges 1A and 1B" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+              <img loading="lazy" decoding="async" src="images/slides/slide_3_ch1a_1b.png" alt="Slide 3: Challenges 1A and 1B" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
                           </div>
             <div class="p-6">
               <h3 class="text-base font-bold text-cream">Potentiometers & Photoresistors</h3>
-              <p class="mt-2 text-xs text-mute leading-relaxed">12-bit ADC mapping and calibrated 2100-3500 optical surface thresholds</p>
+              <p class="mt-2 text-xs text-mute leading-relaxed">Bench tests for the knobs and line sensors.</p>
             </div>
           </div>
 
           <!-- Slide 4: Challenge 1C -->
-          <div class="card-surface group relative overflow-hidden rounded-3xl cursor-pointer border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan" onclick="openImageLightbox('images/slides/slide_4_ch1c.png', 'Slide 4: Challenge 1C - Prepping the Motors', 'L298N dual motor driver interfacing, ESP32 DevBoard pinout, and TT DC gearmotors with hot glue strain relief.')">
+          <div role="button" tabindex="0" aria-haspopup="dialog" class="card-surface group relative overflow-hidden rounded-3xl cursor-pointer border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan" onclick="openImageLightbox('images/slides/slide_4_ch1c.png', 'Slide 4: Driver and motors', 'Motor wiring and how we secured the wires at the terminals.')">
             <div class="relative aspect-video overflow-hidden bg-carbon/70">
-              <img src="images/slides/slide_4_ch1c.png" alt="Slide 4: Challenge 1C" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+              <img loading="lazy" decoding="async" src="images/slides/slide_4_ch1c.png" alt="Slide 4: Challenge 1C" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
                           </div>
             <div class="p-6">
               <h3 class="text-base font-bold text-cream">Motor Driver & Gearmotors</h3>
-              <p class="mt-2 text-xs text-mute leading-relaxed">Isolated 9V battery power rail and terminal strain relief</p>
+              <p class="mt-2 text-xs text-mute leading-relaxed">Separate 9V motor supply and strain relief</p>
             </div>
           </div>
 
           <!-- Slide 5: Challenge 1D -->
-          <div class="card-surface group relative overflow-hidden rounded-3xl cursor-pointer border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan" onclick="openImageLightbox('images/slides/slide_5_ch1d.png', 'Slide 5: Challenge 1D CAD ONLY - Chassis CAD with 2 Functional Changes', 'Onshape 3D CAD design featuring an integrated ESP32 mounting slot and diagonal stiffening cross-beam.')">
+          <div role="button" tabindex="0" aria-haspopup="dialog" class="card-surface group relative overflow-hidden rounded-3xl cursor-pointer border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan" onclick="openImageLightbox('images/slides/slide_5_ch1d.png', 'Slide 5: Chassis changes', 'The board slot and diagonal brace we added in Onshape.')">
             <div class="relative aspect-video overflow-hidden bg-carbon/70">
-              <img src="images/slides/slide_5_ch1d.png" alt="Slide 5: Challenge 1D" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+              <img loading="lazy" decoding="async" src="images/slides/slide_5_ch1d.png" alt="Slide 5: Challenge 1D" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
                           </div>
             <div class="p-6">
-              <h3 class="text-base font-bold text-cream">Onshape CAD: 2 Functional Changes</h3>
-              <p class="mt-2 text-xs text-mute leading-relaxed">Custom slot to firmly seat the ESP32 and diagonal structural beam for rigidity</p>
+              <h3 class="text-base font-bold text-cream">Chassis changes</h3>
+              <p class="mt-2 text-xs text-mute leading-relaxed">A board mount and a brace for the chassis.</p>
             </div>
           </div>
         </div>
@@ -459,162 +398,68 @@
     </section>
 
     <!-- EMBEDDED CODE STUDIO -->
-    <section id="code" class="relative py-28 lg:py-36">
+    <section id="code" tabindex="-1" class="relative py-20 lg:py-28">
       <div class="mx-auto max-w-7xl px-6 lg:px-10">
         <div class="flex max-w-3xl flex-col items-start">
-          <p class="font-mono text-[11px] font-semibold tracking-[0.3em] text-cyan">FIRMWARE CODE</p>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-5xl">Arduino Firmware & Code</h2>
-          <p class="mt-5 text-[15.5px] leading-relaxed text-mute sm:text-base">Arduino C++ firmware sketches across all lab challenges: potentiometer calibration, photoresistor sensing, motor driver testing, and the complete integrated line following control algorithm.</p>
+          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-5xl">Arduino sketches</h2>
+          <p class="mt-5 text-[15.5px] leading-relaxed text-mute sm:text-base">Three bench tests and the robot sketch with debug printing enabled.</p>
         </div>
 
-        <!-- IDE Container -->
-        <div class="mt-16 sm:mt-20 overflow-hidden rounded-3xl border border-edge bg-[#08090C] shadow-2xl">
-          <!-- IDE Titlebar with macOS Window Controls & Environment Badges -->
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-edge/80 bg-[#0C0E14] px-5 py-3.5 sm:px-7">
-            <div class="flex items-center gap-3">
-              <!-- Window Dots -->
-              <div class="flex items-center gap-2">
-                <span class="h-3 w-3 rounded-full bg-[#FF5F56]/90 border border-[#E0443E]"></span>
-                <span class="h-3 w-3 rounded-full bg-[#FFBD2E]/90 border border-[#DEA123]"></span>
-                <span class="h-3 w-3 rounded-full bg-[#27C93F]/90 border border-[#1AAB29]"></span>
-              </div>
-              <span class="hidden font-mono text-[11px] text-mute sm:inline">BIGHERO6IX / firmware / src</span>
-            </div>
-
-            <div class="flex items-center gap-2 font-mono text-[10px]">
-              <span class="flex items-center gap-1.5 rounded-md border border-edge/80 bg-carbon/80 px-2.5 py-1 text-cream">
-                <span class="h-1.5 w-1.5 rounded-full bg-cyan"></span>
-                Target: ESP32-S3 DevBoard
-              </span>
-              <span class="rounded-md border border-edge/80 bg-carbon/80 px-2.5 py-1 text-mint inline-flex">
-                Arduino C++
-              </span>
-            </div>
+        <div class="code-viewer">
+          <div class="code-tabs" role="group" aria-label="Sketches">
+            <button type="button" data-code-tab aria-pressed="true" onclick="selectSketchTab(0)">Tuning knobs</button>
+            <button type="button" data-code-tab aria-pressed="false" onclick="selectSketchTab(1)">Line sensors</button>
+            <button type="button" data-code-tab aria-pressed="false" onclick="selectSketchTab(2)">Motors</button>
+            <button type="button" data-code-tab aria-pressed="false" onclick="selectSketchTab(3)">Robot</button>
           </div>
-
-          <!-- File Tabs Bar -->
-          <div class="flex flex-wrap items-center gap-1.5 border-b border-edge/70 bg-[#0A0B10] px-4 py-2.5 sm:px-7">
-            <button data-code-tab onclick="selectSketchTab(0)" class="flex items-center gap-2 rounded-lg px-3.5 py-2 font-mono text-[11.5px] transition-all duration-300 bg-cyan/10 text-cyan shadow-[inset_0_0_0_1px_rgba(0,240,255,0.3)]">
-              <span class="text-cyan font-bold">#</span> ESP32Potentiometer_Code.ino
-            </button>
-            <button data-code-tab onclick="selectSketchTab(1)" class="flex items-center gap-2 rounded-lg px-3.5 py-2 font-mono text-[11.5px] transition-all duration-300 text-mute hover:bg-white/[0.04] hover:text-cream">
-              <span class="text-mute font-bold">#</span> ESP32Photoresistor_Code.ino
-            </button>
-            <button data-code-tab onclick="selectSketchTab(2)" class="flex items-center gap-2 rounded-lg px-3.5 py-2 font-mono text-[11.5px] transition-all duration-300 text-mute hover:bg-white/[0.04] hover:text-cream">
-              <span class="text-mute font-bold">#</span> ESP32Motor_Driver_Code.ino
-            </button>
-            <button data-code-tab onclick="selectSketchTab(3)" class="flex items-center gap-2 rounded-lg px-3.5 py-2 font-mono text-[11.5px] transition-all duration-300 text-mute hover:bg-white/[0.04] hover:text-cream">
-              <span class="text-mute font-bold">#</span> Updated_line_code.ino
-            </button>
+          <div class="code-actions">
+            <a id="code-source" href="https://github.com/PareshPrabhuraj/BIGHERO6IX/blob/d0cf0c14a004f201381e71e5d30955c2a1ec08d1/ESP32Potentiometer_Code/ESP32Potentiometer_Code.ino" target="_blank" rel="noopener">View on GitHub</a>
+            <button type="button" onclick="copyCurrentCode()">Copy code</button>
           </div>
-
-          <!-- Code Header Sub-bar -->
-          <div>
-            <div class="flex items-center justify-between border-b border-edge/60 bg-surface/40 px-5 py-3 sm:px-7">
-              <div class="flex items-center gap-2.5">
-                <span class="rounded bg-mint/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-mint">ACTIVE SOURCE</span>
-                <span id="code-header-name" class="font-mono text-[12px] text-cream font-medium">ESP32Potentiometer_Code.ino</span>
-              </div>
-              <div class="flex items-center gap-3">
-                <span id="code-header-label" class="hidden sm:inline font-mono text-[11px] tracking-wider text-mute">Real-time gain tuning bank · IO1-IO4 (Standalone Test)</span>
-                <button onclick="copyCurrentCode()" class="flex items-center gap-1.5 rounded-lg border border-edge/80 bg-carbon/60 px-2.5 py-1 font-mono text-[11px] text-cream transition-colors hover:border-cyan/40 hover:text-cyan" title="Copy code to clipboard">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                  <span>Copy</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Code Viewer Pane -->
-            <pre class="max-h-[580px] overflow-auto p-6 font-mono text-[12.5px] leading-[1.8] text-[#C2CAD8] sm:p-8 sm:text-[13px] bg-[#06070A]"><code id="code-panel-body"></code></pre>
-
-            <!-- IDE Status Bar -->
-            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-edge/70 bg-[#0A0C11] px-5 py-2.5 font-mono text-[10.5px] text-mute sm:px-7">
-              <div class="flex items-center gap-4">
-                <span class="flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-mint"></span> Ready</span>
-                <span class="hidden sm:inline">UTF-8</span>
-                <span>Arduino C++ (.ino)</span>
-              </div>
-            </div>
-          </div>
+          <pre class="code-scroll" tabindex="0" aria-label="Selected Arduino sketch"><code id="code-panel-body"></code></pre>
         </div>
       </div>
     </section>
 
     <!-- ACADEMIC CONFERENCE POSTER -->
-    <section id="poster" class="relative py-28 lg:py-36">
-      <div class="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[700px] -translate-x-1/2 rounded-full bg-cyan/[0.04] blur-[130px]"></div>
+    <section id="poster" tabindex="-1" class="relative py-20 lg:py-28">
       <div class="mx-auto max-w-7xl px-6 lg:px-10">
-        <div class="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
-          <!-- Submitted 36x24 Landscape Poster Preview Card -->
-          <div class="relative mx-auto w-full">
-            <div class="absolute -inset-3 rounded-[28px] bg-gradient-to-br from-cyan/[0.06] via-transparent to-mint/[0.04] blur-2xl"></div>
-            <div class="relative overflow-hidden rounded-2xl border border-edge/90 bg-[#0B0D13] p-4 sm:p-5 shadow-2xl transition-all duration-300 hover:border-cyan/40 hover:glow-cyan cursor-pointer group" onclick="openImageLightbox('images/poster_preview.png', 'Team Big Hero 6ix - ECE 5 Lab 4 Final Project Poster (36x24 Landscape)', 'Submitted Week 10 poster covering Labs 0-3, Rapid Prototyping (Onshape CAD, 3D printing, KiCad PCB), annotated robot hardware, functional block diagram, and PID control discussion.')">
-              <div class="relative aspect-[3/2] w-full overflow-hidden rounded-xl border border-edge/80 bg-[#06070A]">
-                <img src="images/poster_preview.png" alt="Team Big Hero 6ix ECE 5 Final Project Poster (36x24 Landscape)" class="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]">
-              </div>
-              <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-edge/80 pt-3.5 font-mono text-[10.5px] text-mute">
-                <span class="text-cream font-semibold">36&quot; &times; 24&quot; LANDSCAPE &middot; SUBMITTED WEEK 10</span>
-                <span class="text-cyan">Click preview to zoom</span>
-              </div>
-            </div>
-          </div>
-
+        <div class="poster-layout">
           <div>
-            <p class="font-mono text-[11px] font-semibold tracking-[0.3em] text-cyan">ECE 5 FINALE</p>
             <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-5xl">Final Project Poster</h2>
-            <p class="mt-5 max-w-xl text-[15.5px] leading-relaxed text-mute">Our submitted 36&quot; &times; 24&quot; landscape poster covers Labs 0 through 3 (Arduino microcontrollers, ESP32 Wi-Fi web GUI, analog circuits and soldered speaker, and MATLAB DSP), rapid prototyping in Onshape and KiCad, and our Lab 4 autonomous line-following robot.</p>
+            <p class="mt-5 max-w-xl text-[15.5px] leading-relaxed text-mute">The 36 &times; 24 in. poster shows how we built and tested the robot and includes work from Labs 0 through 3.</p>
 
-            <div class="mt-8 grid max-w-xl grid-cols-2 gap-3.5 sm:gap-4">
-              <div class="flex items-center rounded-2xl border border-edge bg-surface/60 p-4 transition-all duration-300 hover:border-mint/40">
-                <p class="font-mono text-[10px] sm:text-[10.5px] font-semibold tracking-[0.18em] text-mint">FUNCTIONAL BLOCK DIAGRAM</p>
-              </div>
-              <div class="flex items-center rounded-2xl border border-edge bg-surface/60 p-4 transition-all duration-300 hover:border-mint/40">
-                <p class="font-mono text-[10px] sm:text-[10.5px] font-semibold tracking-[0.18em] text-mint">ANNOTATED ROBOT PHOTO</p>
-              </div>
-              <div class="flex items-center rounded-2xl border border-edge bg-surface/60 p-4 transition-all duration-300 hover:border-mint/40">
-                <p class="font-mono text-[10px] sm:text-[10.5px] font-semibold tracking-[0.18em] text-mint">CAD CHASSIS &amp; PCB</p>
-              </div>
-              <div class="flex items-center rounded-2xl border border-edge bg-surface/60 p-4 transition-all duration-300 hover:border-mint/40">
-                <p class="font-mono text-[10px] sm:text-[10.5px] font-semibold tracking-[0.18em] text-mint">LABS 0-3 &rarr; LAB 4</p>
-              </div>
-            </div>
 
-            <div class="mt-8 flex flex-wrap items-center gap-3.5">
-              <a href="poster.pdf" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2.5 rounded-full bg-cyan px-6 py-3 text-sm font-bold text-carbon transition-all duration-300 hover:glow-cyan hover:brightness-110">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                Open Full PDF
+            <div class="poster-actions">
+              <a href="poster.pdf" target="_blank" rel="noopener" class="poster-open">
+                Open poster (PDF)
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"></path></svg>
               </a>
-              <a href="poster.pdf" download="BigHero6ix_ECE5_Lab4_Poster_36x24.pdf" class="inline-flex items-center gap-2.5 rounded-full border border-edge bg-surface/80 px-6 py-3 text-sm font-semibold text-cream transition-all duration-300 hover:border-cyan/40 hover:text-cyan">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                Download 36&quot; &times; 24&quot; PDF
-              </a>
+              <a href="poster.pdf" download="BigHero6ix_ECE5_Lab4_Poster_36x24.pdf">Download PDF</a>
             </div>
           </div>
+
+          <button type="button" class="robot-preview" aria-haspopup="dialog"
+            onclick="openImageLightbox('images/poster_preview.png', 'Final project poster', 'Open the PDF for the full-size print file.')">
+            <img loading="lazy" decoding="async" src="images/poster_preview.png" width="1800" height="1200" alt="Lab 4 poster with the annotated robot, a block diagram, and work from Labs 0 through 3">
+            <span>Enlarge preview</span>
+          </button>
         </div>
       </div>
     </section>
 
     <!-- TEAM ROSTER -->
-    <section id="team" class="relative py-28 lg:py-36">
+    <section id="team" tabindex="-1" class="relative py-20 lg:py-28">
       <div class="mx-auto max-w-7xl px-6 lg:px-10">
         <div class="flex max-w-3xl flex-col items-start">
-          <p class="font-mono text-[11px] font-semibold tracking-[0.3em] text-cyan">TEAM ROSTER</p>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-5xl">Engineering Team & Contributions</h2>
-          <p class="mt-5 text-[15.5px] leading-relaxed text-mute sm:text-base">Four roles, one chassis: each team member took ownership of specific hardware and firmware subsystems throughout our ECE 5 lab sessions.</p>
+          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-5xl">Team</h2>
         </div>
 
         <div class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           <!-- Paresh Prabhu Raj -->
           <div class="card-surface group rounded-3xl p-7">
-            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan/30 bg-gradient-to-br from-cyan/15 to-mint/10 font-mono text-sm font-bold text-cyan">
-              PP
-            </div>
-            <h3 class="mt-5 text-[15px] font-bold text-cream">Paresh Prabhu Raj</h3>
-            <p class="mt-1.5 text-[12.5px] leading-snug text-mint">UC San Diego · ECE 5</p>
-            <p class="mt-3 text-[12px] leading-relaxed text-mute">7-channel photoresistor reflectance array, 10k voltage divider calibration, and 4-potentiometer tuning deck wiring.</p>
-            <div class="mt-5 flex flex-wrap items-center gap-2">
-              <span class="font-mono text-[10px] tracking-wider text-mute">ECE 5 · Fall 2026</span>
-            </div>
+            <h3 class="text-[15px] font-bold text-cream">Paresh Prabhu Raj</h3>
+            <p class="mt-3 text-[12px] leading-relaxed text-mute">Photoresistor array, sensor calibration, and tuning knob wiring.</p>
             <a href="mailto:pprabhuraj@ucsd.edu" class="mt-3 flex items-center gap-2 font-mono text-[11px] text-mute transition-colors hover:text-cyan">
               ✉ pprabhuraj@ucsd.edu
             </a>
@@ -622,15 +467,8 @@
 
           <!-- Simar Singh -->
           <div class="card-surface group rounded-3xl p-7">
-            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan/30 bg-gradient-to-br from-cyan/15 to-mint/10 font-mono text-sm font-bold text-cyan">
-              SS
-            </div>
-            <h3 class="mt-5 text-[15px] font-bold text-cream">Simar Singh</h3>
-            <p class="mt-1.5 text-[12.5px] leading-snug text-mint">UC San Diego · ECE 5</p>
-            <p class="mt-3 text-[12px] leading-relaxed text-mute">Embedded C++ firmware, steering algorithm implementation, and electrical wiring.</p>
-            <div class="mt-5 flex flex-wrap items-center gap-2">
-              <span class="font-mono text-[10px] tracking-wider text-mute">ECE 5 · Fall 2026</span>
-            </div>
+            <h3 class="text-[15px] font-bold text-cream">Simar Singh</h3>
+            <p class="mt-3 text-[12px] leading-relaxed text-mute">Firmware, steering logic, and wiring.</p>
             <a href="mailto:sis024@ucsd.edu" class="mt-3 flex items-center gap-2 font-mono text-[11px] text-mute transition-colors hover:text-cyan">
               ✉ sis024@ucsd.edu
             </a>
@@ -638,15 +476,8 @@
 
           <!-- Gavin Huang -->
           <div class="card-surface group rounded-3xl p-7">
-            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan/30 bg-gradient-to-br from-cyan/15 to-mint/10 font-mono text-sm font-bold text-cyan">
-              GH
-            </div>
-            <h3 class="mt-5 text-[15px] font-bold text-cream">Gavin Huang</h3>
-            <p class="mt-1.5 text-[12.5px] leading-snug text-mint">UC San Diego · ECE 5</p>
-            <p class="mt-3 text-[12px] leading-relaxed text-mute">Onshape 3D CAD chassis modifications: custom ESP32 mounting slot, diagonal stiffening cross-beam, and front ball caster mount.</p>
-            <div class="mt-5 flex flex-wrap items-center gap-2">
-              <span class="font-mono text-[10px] tracking-wider text-mute">ECE 5 · Fall 2026</span>
-            </div>
+            <h3 class="text-[15px] font-bold text-cream">Gavin Huang</h3>
+            <p class="mt-3 text-[12px] leading-relaxed text-mute">Onshape chassis design, including the ESP32 slot, diagonal brace, and caster mount.</p>
             <a href="mailto:gah016@ucsd.edu" class="mt-3 flex items-center gap-2 font-mono text-[11px] text-mute transition-colors hover:text-cyan">
               ✉ gah016@ucsd.edu
             </a>
@@ -654,15 +485,8 @@
 
           <!-- John Barojas -->
           <div class="card-surface group rounded-3xl p-7">
-            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan/30 bg-gradient-to-br from-cyan/15 to-mint/10 font-mono text-sm font-bold text-cyan">
-              JB
-            </div>
-            <h3 class="mt-5 text-[15px] font-bold text-cream">John Barojas</h3>
-            <p class="mt-1.5 text-[12.5px] leading-snug text-mint">UC San Diego · ECE 5</p>
-            <p class="mt-3 text-[12px] leading-relaxed text-mute">Competition run documentation, GitHub Pages deployment, and 36x24 inch final project poster compilation.</p>
-            <div class="mt-5 flex flex-wrap items-center gap-2">
-              <span class="font-mono text-[10px] tracking-wider text-mute">ECE 5 · Fall 2026</span>
-            </div>
+            <h3 class="text-[15px] font-bold text-cream">John Barojas</h3>
+            <p class="mt-3 text-[12px] leading-relaxed text-mute">Project documentation, website, and final poster.</p>
             <a href="mailto:jbarojas@ucsd.edu" class="mt-3 flex items-center gap-2 font-mono text-[11px] text-mute transition-colors hover:text-cyan">
               ✉ jbarojas@ucsd.edu
             </a>
@@ -672,93 +496,45 @@
     </section>
   </main>
 
-  <!-- GLOBAL FOOTER -->
-  <footer class="relative border-t border-edge/70 bg-surface/40">
-    <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-      <div class="grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
-        <div>
-          <span class="flex items-center gap-3">
-            <svg width="34" height="34" viewBox="0 0 64 64" fill="none"><rect x="2" y="2" width="60" height="60" rx="14" fill="#0D0E12" stroke="url(#bh6g)" stroke-width="2.5"></rect><path d="M18 40 L26 24 L32 36 L38 24 L46 40" stroke="url(#bh6g)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-            <span class="font-mono text-sm font-bold tracking-[0.22em] text-cream">BIG HERO <span class="text-cyan">6IX</span></span>
-          </span>
-          <p class="mt-5 max-w-md text-[13.5px] leading-relaxed text-mute">
-            A Line Following ECE 5 Robot: designed, built, and tested for UC San Diego ECE 5.
-          </p>
-          <p class="mt-6 font-mono text-[11px] leading-relaxed tracking-wider text-mute">
-            UC SAN DIEGO JACOBS SCHOOL OF ENGINEERING<br>
-            ECE 5: MAKING, BREAKING, HACKING STUFF · FALL QUARTER 2026<br>
-            PROF. KARCHER MORRIS
-          </p>
-        </div>
-
-        <div class="grid gap-8 sm:grid-cols-2">
-          <div>
-            <p class="font-mono text-[10px] tracking-[0.3em] text-mint">TEAM CONTACTS</p>
-            <ul class="mt-5 space-y-3 font-mono text-[12px] text-mute">
-              <li><a href="mailto:pprabhuraj@ucsd.edu" class="hover:text-cyan transition-colors flex items-center gap-2"><span>✉</span> pprabhuraj@ucsd.edu <span class="text-[10px] text-cyan/70">(Paresh)</span></a></li>
-              <li><a href="mailto:sis024@ucsd.edu" class="hover:text-cyan transition-colors flex items-center gap-2"><span>✉</span> sis024@ucsd.edu <span class="text-[10px] text-cyan/70">(Simar)</span></a></li>
-              <li><a href="mailto:gah016@ucsd.edu" class="hover:text-cyan transition-colors flex items-center gap-2"><span>✉</span> gah016@ucsd.edu <span class="text-[10px] text-cyan/70">(Gavin)</span></a></li>
-              <li><a href="mailto:jbarojas@ucsd.edu" class="hover:text-cyan transition-colors flex items-center gap-2"><span>✉</span> jbarojas@ucsd.edu <span class="text-[10px] text-cyan/70">(John)</span></a></li>
-            </ul>
-          </div>
-          <div>
-            <p class="font-mono text-[10px] tracking-[0.3em] text-mint">PROJECT</p>
-            <ul class="mt-5 space-y-3 font-mono text-[12.5px] text-mute">
-              <li><a href="https://github.com/pitchfork650/BIGHERO6IX" target="_blank" rel="noreferrer" class="hover:text-cyan transition-colors">GitHub Team Repository</a></li>
-              <li><a href="https://github.com/PareshPrabhuraj/BIGHERO6IX" target="_blank" rel="noreferrer" class="hover:text-cyan transition-colors">Personal Mirror Repo</a></li>
-              <li><button onclick="scrollToSection('poster')" class="hover:text-cyan transition-colors">Final Project Poster</button></li>
-              <li><button onclick="scrollToSection('code')" class="hover:text-cyan transition-colors">Embedded Firmware Code</button></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-16 flex flex-col items-center justify-between gap-4 border-t border-edge/60 pt-10 sm:flex-row">
-        <p class="font-mono text-[10.5px] tracking-wider text-mute">© 2026 TEAM BIG HERO 6IX · UC SAN DIEGO JACOBS SCHOOL OF ENGINEERING</p>
-        <p class="font-mono text-[10.5px] tracking-wider text-mute">
-          DEPARTMENT OF ELECTRICAL & COMPUTER ENGINEERING
-        </p>
-      </div>
-    </div>
+  <footer class="site-footer">
+    <p>UC San Diego · ECE 5 · Fall 2026 · Prof. Karcher Morris</p>
+    <a href="https://github.com/pitchfork650/BIGHERO6IX">Team GitHub</a>
   </footer>
 
   <!-- BENTO MODAL LIGHTBOX -->
-  <div id="bento-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-carbon/85 p-4 backdrop-blur-xl sm:p-8" onclick="closeBentoModal()">
-    <div class="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-edge bg-surface glow-cyan" onclick="event.stopPropagation()">
+  <dialog id="bento-modal" class="project-dialog" aria-labelledby="bento-modal-title">
+    <div class="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-edge bg-surface glow-cyan">
       <div class="relative bg-[#07080C] p-4 sm:p-6 flex items-center justify-center min-h-[280px] max-h-[58vh] overflow-hidden border-b border-edge/60">
-        <img id="bento-modal-img" src="" alt="" class="max-h-[52vh] w-auto max-w-full object-contain rounded-xl shadow-2xl">
-        <button onclick="closeBentoModal()" class="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-edge bg-carbon/80 text-cream transition-colors hover:text-cyan" aria-label="Close">
+        <img id="bento-modal-img" alt="" class="max-h-[52vh] w-auto max-w-full object-contain rounded-xl shadow-2xl">
+        <button onclick="closeBentoModal()" class="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-edge bg-carbon/80 text-cream transition-colors hover:text-cyan" aria-label="Close" autofocus>
           ✕
         </button>
       </div>
       <div class="p-7 sm:p-9">
-        <p class="font-mono text-[10px] tracking-[0.3em] text-cyan">HARDWARE SUBSYSTEM DETAILS</p>
         <h3 id="bento-modal-title" class="mt-3 text-2xl font-bold tracking-tight text-cream"></h3>
         <p id="bento-modal-sub" class="mt-1.5 text-sm text-mute"></p>
-        <div id="bento-modal-callouts" class="mt-7 grid gap-3 sm:grid-cols-2"></div>
       </div>
     </div>
-  </div>
+  </dialog>
 
 
 
 
   <!-- UNIVERSAL IMAGE LIGHTBOX -->
-  <div id="image-modal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-carbon/90 p-4 backdrop-blur-2xl sm:p-8" onclick="closeImageLightbox()">
-    <div class="relative max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-3xl border border-edge bg-surface shadow-2xl" onclick="event.stopPropagation()">
+  <dialog id="image-modal" class="project-dialog" aria-labelledby="image-modal-title">
+    <div class="relative max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-3xl border border-edge bg-surface shadow-2xl">
       <div class="relative max-h-[72vh] overflow-auto flex items-center justify-center bg-carbon/90 p-3 sm:p-6">
-        <img id="image-modal-img" src="" alt="" class="max-h-[68vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl">
-        <button onclick="closeImageLightbox()" class="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-edge bg-carbon/80 text-cream transition-colors hover:text-cyan" aria-label="Close">
+        <img id="image-modal-img" alt="" class="max-h-[68vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl">
+        <button onclick="closeImageLightbox()" class="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-edge bg-carbon/80 text-cream transition-colors hover:text-cyan" aria-label="Close" autofocus>
           ✕
         </button>
       </div>
       <div class="border-t border-edge bg-surface p-6 sm:p-8">
-        <span id="image-modal-badge" class="font-mono text-[10px] tracking-[0.25em] text-cyan uppercase font-semibold">HARDWARE SUBSYSTEM & CIRCUIT SCHEMATIC</span>
         <h3 id="image-modal-title" class="mt-2 text-xl font-bold tracking-tight text-cream"></h3>
         <p id="image-modal-caption" class="mt-1.5 text-[13.5px] leading-relaxed text-mute"></p>
       </div>
     </div>
-  </div>
-  <script src="app.js?v=9"></script>
+  </dialog>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

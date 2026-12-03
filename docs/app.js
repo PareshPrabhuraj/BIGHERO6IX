@@ -8,9 +8,6 @@
 (function () {
   'use strict';
 
-  // --- Strict Zero Em/En Dash Invariant ---
-  // Ensure all emitted strings use standard hyphens or colons
-
   // --- Toast Notification Utility ---
   function showToast(message, type = 'success') {
     const container = document.getElementById('toast-container');
@@ -42,19 +39,6 @@
   }
   window.showToast = showToast;
 
-  // --- Smooth Scrolling ---
-  window.scrollToSection = function (id) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const navHeight = 84;
-    const pos = el.getBoundingClientRect().top + window.pageYOffset - navHeight;
-    window.scrollTo({ top: pos, behavior: 'smooth' });
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-      mobileMenu.classList.add('hidden');
-    }
-  };
-
   // --- Navbar Scroll & Spy ---
   const header = document.querySelector('header');
   const navLinks = document.querySelectorAll('[data-nav-target]');
@@ -75,9 +59,11 @@
       if (sec && sec.offsetTop <= scrollPos) {
         navLinks.forEach((link) => {
           if (link.getAttribute('data-nav-target') === sections[i]) {
+            link.setAttribute('aria-current', 'location');
             link.classList.add('bg-cyan/15', 'text-cyan', 'shadow-[inset_0_0_0_1px_rgba(0,240,255,0.3)]');
             link.classList.remove('text-mute');
           } else {
+            link.removeAttribute('aria-current');
             link.classList.remove('bg-cyan/15', 'text-cyan', 'shadow-[inset_0_0_0_1px_rgba(0,240,255,0.3)]');
             link.classList.add('text-mute');
           }
@@ -87,173 +73,166 @@
     }
   }, { passive: true });
 
-  // Mobile menu toggle
-  const mobileToggle = document.getElementById('mobile-menu-toggle');
-  const mobileMenu = document.getElementById('mobile-menu');
-  if (mobileToggle && mobileMenu) {
-    mobileToggle.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
+  const menuToggle = document.getElementById('mobile-menu-toggle');
+  const sectionMenu = document.getElementById('mobile-menu');
+
+  function setMenuOpen(isOpen) {
+    sectionMenu.classList.toggle('hidden', !isOpen);
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
   }
 
-  // --- Hero 3D Card Tilt ---
-  const heroCard = document.getElementById('hero-tilt-card');
-  if (heroCard) {
-    heroCard.addEventListener('mousemove', (e) => {
-      const rect = heroCard.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      heroCard.style.transition = 'transform 0.08s ease-out';
-      heroCard.style.transform = `perspective(1200px) rotateX(${-y * 10}deg) rotateY(${x * 10}deg)`;
-    });
-    heroCard.addEventListener('mouseleave', () => {
-      heroCard.style.transition = 'transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)';
-      heroCard.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
-    });
-    heroCard.addEventListener('mouseenter', () => {
-      heroCard.style.transition = 'none';
-    });
-  }
+  menuToggle.addEventListener('click', () => {
+    setMenuOpen(sectionMenu.classList.contains('hidden'));
+  });
+
+  sectionMenu.addEventListener('click', (event) => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    setMenuOpen(false);
+    if (link.hash && link.getAttribute('href').startsWith('#')) {
+      document.getElementById(link.hash.slice(1)).focus({ preventScroll: true });
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!sectionMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+      setMenuOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !sectionMenu.classList.contains('hidden')) {
+      setMenuOpen(false);
+      menuToggle.focus();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const control = event.target.closest('[role="button"][aria-haspopup="dialog"]');
+    if (control && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      control.click();
+    }
+  });
 
   // --- Subsystem Prototyping Timeline Data & Controller ---
   const timelineData = [
     {
-      id: "1A",
-      title: "4-Potentiometer Gain Tuning Deck",
-      stepBadge: "CHALLENGE 1A - POTENTIOMETERS & SPEED CONTROL",
-      body: "The 4 potentiometers map values from 0 to 100 across a 12-bit ADC range of 0 to 4095. Turning the potentiometer clockwise moves the wiper toward the 3.3V rail, increasing the mapped reading. Standalone Challenge 1A test pins: IO1 (Kd), IO2 (Ki), IO3 (Kp), and IO4 (Base Speed); in the integrated Challenge 2 robot, they map to IO13 (Base Speed), IO12 (Kp), IO11 (Ki), and IO10 (Kd).",
+      title: "Tuning knobs",
+
+      body: "We tested four knobs on a breadboard. One sets the base speed. The other three adjust how the robot steers.",
       images: [
         {
           src: "images/hardware/ch1a_pots_breadboard.png",
-          title: "Breadboard Hardware Build",
-          badge: "BREADBOARD BUILD",
+          title: "Breadboard",
           desc: "4-potentiometer tuning deck wired to ESP32-S3 DevBoard on breadboard."
         },
         {
           src: "images/hardware/ch1a_pots_schematic.png",
-          title: "Circuit Wiring Schematic",
-          badge: "WIRING DIAGRAM",
-          desc: "Potentiometer pinout schematic showing wiper lines to IO1-IO4 and 3.3V / GND rails."
+          title: "Wiring diagram",
+          desc: "Wiring for the four tuning knobs in the bench test."
         }
       ]
     },
     {
-      id: "1B",
-      title: "7-Photoresistor Reflectance Sensor Bar",
-      stepBadge: "CHALLENGE 1B - PHOTORESISTOR SENSING",
-      body: "The 7-channel reflectance array uses 5mm CdS photoresistors paired with 10k Ohm pull-down resistors in voltage divider circuits. The calibrated ADC range for the white poster board is roughly 2100-2400, while the black electrical tape reads roughly 3000-3500. A ground clearance of 4-5 mm gives clear contrast between the white track and the black line.",
+      title: "Line sensors",
+
+      body: "We tested the line sensors over white paper and black tape to see how clearly they could tell the two apart.",
       images: [
         {
           src: "images/hardware/ch1b_ldr_breadboard.png",
           title: "7-Sensor Breadboard Array",
-          badge: "BREADBOARD ARRAY",
           desc: "7 photoresistors with 10k Ohm pull-down resistors wired to ESP32-S3 analog inputs."
         },
         {
           src: "images/hardware/ch1b_ldr_schematic.png",
           title: "Sensor Array Schematic",
-          badge: "WIRING DIAGRAM",
-          desc: "7-channel voltage divider schematic mapping sensor nodes to ESP32-S3 pins IO1-IO7."
+          desc: "Wiring for the seven line sensors in the bench test."
         }
       ]
     },
     {
-      id: "1C",
-      title: "L298N Dual H-Bridge Motor Driver & Motors",
-      stepBadge: "CHALLENGE 1C - PREPPING THE MOTORS & DRIVER",
-      body: "The L298N motor driver lets the ESP32-S3 control motor speed and direction while drawing motor power from an external 6xAA 9V battery pack. Hardware PWM on IO8 and IO13 controls speed, while IO9-IO12 control directional H-bridge logic. Hot glue secures the delicate motor brass tabs to prevent wires from snapping during test runs, and rubber tire treads minimize wheel slip.",
+      title: "Motor driver",
+
+      body: "The L298N lets the ESP32-S3 set the speed and direction of both motors. A six-AA pack supplies motor power. Hot glue holds the wires at the motor terminals so they do not pull on the tabs.",
       images: [
         {
           src: "images/hardware/ch1c_l298n_wired.png",
           title: "L298N Driver Interface",
-          badge: "MOTOR DRIVER WIRING",
           desc: "L298N dual full-bridge motor driver wired to ESP32-S3 DevBoard."
         },
         {
           src: "images/hardware/ch1c_tt_motors_glue.png",
           title: "TT DC Gear Motors",
-          badge: "STRAIN RELIEF",
           desc: "Yellow TT DC gear motors with hot glue strain relief on solder contacts."
         },
         {
           src: "images/hardware/esp32_devboard_pinout.png",
           title: "ESP32-S3 DevBoard Pinout",
-          badge: "PINOUT SILKSCREEN",
           desc: "Maker Studio DevBoard back silkscreen showing IO pin mapping."
         }
       ]
     },
     {
-      id: "1D",
-      title: "Chassis CAD with 2 Functional Changes",
-      stepBadge: "CHALLENGE 1D - ONSHAPE 3D CAD CHASSIS",
-      body: "Designed in Onshape with two functional changes: (1) a dedicated slot to hold the ESP32-S3 microcontroller securely in place, and (2) a diagonal structural beam to increase the rigidity of the 3D-printed chassis.",
+      title: "Printed chassis",
+
+      body: "We added a slot for the ESP32-S3 and a diagonal brace to stiffen the printed chassis.",
       images: [
         {
           src: "images/hardware/ch1d_onshape_slot.png",
           title: "ESP32 Mounting Slot CAD",
-          badge: "ONSHAPE CAD MOD 1",
           desc: "3D CAD model displaying the custom slot designed to hold the ESP32 board securely."
         },
         {
           src: "images/hardware/ch1d_onshape_beam.png",
-          title: "Rigidity Cross-Beam CAD",
-          badge: "ONSHAPE CAD MOD 2",
-          desc: "3D CAD model displaying the diagonal structural beam added for chassis rigidity."
+          title: "Chassis brace",
+          desc: "The diagonal brace stiffens the printed frame."
         }
       ]
     },
     {
-      id: "2",
-      title: "Challenge 2: Systems Integration & Line Following Code",
-      stepBadge: "CHALLENGE 2 - FULL INTEGRATION & LINE FOLLOWING",
-      body: "Full systems integration: mounting the 7-photoresistor sensor comb (IO8 to IO2), 4-potentiometer tuning deck (IO13, IO12, IO11, IO10), and L298N motor driver (IO42, IO41, IO40, IO37, IO39, IO38) onto the 3D-printed chassis. The closed-loop line following firmware executes a 200 Hz PID control loop, white/black surface normalization, deadband motor compensation, and dynamic recovery on sharp curves.",
+      title: "Assembling the robot",
+
+      body: "We mounted the sensor bar, tuning knobs, and motor driver on the chassis. After calibrating on white paper and black tape, the firmware uses the sensor readings to steer.",
       images: [
         {
           src: "images/real_robot_hero.jpg",
           title: "Assembled Line Following Robot",
-          badge: "HARDWARE CHASSIS",
           desc: "Two-wheel drive chassis with dual DC gear motors, front ball caster, 7-sensor comb, and breadboard circuit bays."
         },
         {
           src: "images/slides/slide_2_objective.png",
           title: "Lab 4 Presentation Slides",
-          badge: "LAB 4 PRESENTATION",
           desc: "ECE 5 Lab 4 presentation slides documenting our build challenges and line tracking goals."
         }
       ]
     },
     {
-      id: "3",
-      title: "Challenge 3: Autonomous Line Following Demonstration",
-      stepBadge: "CHALLENGE 3 - LINE FOLLOWING RUN",
-      body: "Video demonstration of Big Hero 6ix autonomously following the black line track untethered.",
+      title: "Line-following test",
+
+      body: "For Challenge 3, we recorded the robot following the tape on its own.",
       images: [
         {
           src: "media/robot_line_following_poster.jpg",
           title: "Track Run Video Frame",
-          badge: "VIDEO RUN",
           desc: "Robot navigating the line course during Challenge 3 demonstration."
         },
         {
           src: "images/real_robot_hero.jpg",
           title: "Assembled Line Following Robot",
-          badge: "HARDWARE CHASSIS",
           desc: "Two-wheel drive chassis with dual DC gear motors, front ball caster, 7-sensor comb, and breadboard circuit bays."
         }
       ]
     }
   ];
 
-  function escapeSingleQuotes(str) {
-    return (str || '').replace(/'/g, "\'");
-  }
 
   window.selectTimelineStep = function (index) {
     const data = timelineData[index];
     if (!data) return;
 
     document.querySelectorAll('[data-timeline-btn]').forEach((btn, i) => {
+      btn.setAttribute('aria-pressed', String(i === index));
       if (i === index) {
         btn.classList.add('border-cyan/40', 'bg-surface', 'glow-cyan');
         btn.classList.remove('border-edge', 'bg-surface/50');
@@ -271,12 +250,10 @@
       }
     });
 
-    const panelWatermark = document.getElementById('timeline-watermark');
     const panelTitle = document.getElementById('timeline-title');
     const panelBody = document.getElementById('timeline-body');
     const panelImages = document.getElementById('timeline-images');
 
-    if (panelWatermark) panelWatermark.textContent = data.id;
     if (panelTitle) panelTitle.textContent = data.title;
     if (panelBody) panelBody.textContent = data.body;
     if (panelImages && data.images) {
@@ -285,109 +262,62 @@
       panelImages.innerHTML = data.images
         .map(
           (img) => `
-          <div class="group relative overflow-hidden rounded-2xl border border-edge bg-carbon/80 transition-all duration-300 hover:border-cyan/40 cursor-pointer" onclick="openImageLightbox('${img.src}', '${escapeSingleQuotes(img.title)}', '${escapeSingleQuotes(img.desc)}')">
-            <div class="relative h-48 sm:h-56 bg-[#08090D] flex items-center justify-center p-4 overflow-hidden">
-              <img src="${img.src}" alt="${img.title}" class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]">
-            </div>
-            <div class="p-4 border-t border-edge/60 bg-surface/50">
-              <p class="text-[13px] font-bold text-cream">${img.title}</p>
-            </div>
-          </div>`
+          <button type="button" aria-haspopup="dialog" class="group relative overflow-hidden rounded-2xl border border-edge bg-carbon/80 text-left hover:border-cyan/40">
+            <span class="relative h-48 sm:h-56 bg-[#08090D] flex items-center justify-center p-4 overflow-hidden">
+              <img src="${img.src}" alt="" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
+            </span>
+            <span class="block p-4 border-t border-edge/60 bg-surface/50 text-[13px] font-bold text-cream">${img.title}</span>
+          </button>`
         )
         .join('');
+      panelImages.querySelectorAll('button').forEach((button, i) => {
+        const { src, title, desc } = data.images[i];
+        button.addEventListener('click', () => window.openImageLightbox(src, title, desc));
+      });
     }
   };
 
-  // --- Hardware Bento Modal Lightbox ---
-  const bentoData = {
+  const hardware = {
     esp32: {
       img: 'images/hardware/esp32_devboard_pinout.png',
-      title: 'ESP32-S3 Microcontroller Board',
-      sub: 'ESP32-S3 microcontroller with 12-bit ADC and USB serial communication',
-      callouts: [
-        ['MCU', 'ESP32-S3 DevBoard (EnVision Maker Studio edition)'],
-        ['ADC', '12-bit ADC reading analog voltages from photoresistors and potentiometers'],
-        ['COMMS', 'USB Serial Monitor active for live sensor readings and debugging'],
-        ['LOGIC', '3.3V logic rail isolated from high-current 9V motor power rails'],
-      ],
+      title: 'ESP32-S3',
+      description: 'The board reads the light sensors and the tuning knobs. We used USB to upload the code and check the readings during bench tests.',
     },
     comb: {
       img: 'images/hardware/ch1b_ldr_breadboard.png',
-      title: '7-Photoresistor Sensor Array',
-      sub: '7-channel optical reflectance array with 10k Ohm voltage dividers',
-      callouts: [
-        ['SENSORS', '7 discrete 5 mm CdS photoresistors mapped to analog inputs IO8 to IO2 (Far Left to Far Right)'],
-        ['DIVIDERS', '10k Ohm pull-down resistor network converting resistance to analog voltage'],
-        ['READINGS', 'White surface: 2100-2400 ADC | Black surface: 3000-3500 ADC'],
-        ['HEIGHT', '4-5 mm ground clearance calibrated for clear white-to-black surface contrast'],
-      ],
+      title: 'Line sensors',
+      description: 'Each sensor gives a different reading on white paper and black tape. The robot compares those readings to estimate where the tape is beneath it.',
     },
     l298n: {
       img: 'images/hardware/ch1c_l298n_wired.png',
-      title: 'L298N Dual H-Bridge Motor Driver',
-      sub: 'Bi-directional DC motor control with power isolation',
-      callouts: [
-        ['OUTPUT', 'Dual H-Bridge driving two yellow TT DC gear motors'],
-        ['PWM', 'Speed control via PWM: IO42 (Left ENA) and IO37 (Right ENB)'],
-        ['DIR', 'Direction logic control on IO41, IO40 (Left) and IO39, IO38 (Right)'],
-        ['POWER', 'Dedicated 9V external battery pack with common ground isolation'],
-      ],
+      title: 'L298N motor driver',
+      description: 'The battery pack powers both motors through the driver. The driver and ESP32 share a ground.',
     },
     pots: {
       img: 'images/hardware/ch1a_pots_breadboard.png',
-      title: '4-Potentiometer Tuning Deck',
-      sub: '4-channel potentiometer deck for speed and gain calibration',
-      callouts: [
-        ['IO13', 'Base Speed potentiometer mapped from 0 to 100% in Challenge 2 (IO4 in Ch 1A)'],
-        ['IO12', 'Proportional gain (Kp) potentiometer for error correction (IO3 in Ch 1A)'],
-        ['IO11', 'Integral gain (Ki) potentiometer for steady-state error elimination (IO2 in Ch 1A)'],
-        ['IO10', 'Derivative gain (Kd) potentiometer for oscillation damping (IO1 in Ch 1A)'],
-      ],
+      title: 'Tuning knobs',
+      description: 'One knob sets the base speed. The other three adjust how the robot responds when it drifts from the tape.',
     },
     frame: {
       img: 'images/hardware/ch1d_onshape_slot.png',
-      title: '3D-Printed Chassis & Power Assembly',
-      sub: 'Custom 3D-printed chassis with integrated ESP32 slot and diagonal beam',
-      callouts: [
-        ['MOD 1', 'Dedicated slot to firmly hold the ESP32-S3 board'],
-        ['MOD 2', 'Diagonal structural beam added to improve chassis rigidity'],
-        ['CASTER', 'Omnidirectional front ball caster providing smooth low-friction pivot'],
-        ['BATTERY', 'Battery bay positioned low to keep the robot stable'],
-      ],
+      title: 'Printed chassis',
+      description: 'We added a slot for the ESP32 and a diagonal brace to stiffen the frame. A ball caster lets the front roll as the robot turns.',
     },
   };
 
   window.openBentoModal = function (cardId) {
-    const item = bentoData[cardId];
+    const item = hardware[cardId];
     if (!item) return;
 
     document.getElementById('bento-modal-img').src = item.img;
     document.getElementById('bento-modal-img').alt = item.title;
     document.getElementById('bento-modal-title').textContent = item.title;
-    document.getElementById('bento-modal-sub').textContent = item.sub;
-    const calloutsContainer = document.getElementById('bento-modal-callouts');
-    calloutsContainer.innerHTML = item.callouts
-      .map(
-        ([k, v]) => `
-        <div class="rounded-2xl border border-edge bg-carbon/50 p-4">
-          <p class="font-mono text-[10px] tracking-[0.25em] text-mint">${k}</p>
-          <p class="mt-2 text-[13px] leading-relaxed text-cream">${v}</p>
-        </div>`
-      )
-      .join('');
-
-    const modal = document.getElementById('bento-modal');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    document.body.style.overflow = 'hidden';
+    document.getElementById('bento-modal-sub').textContent = item.description;
+    document.getElementById('bento-modal').showModal();
   };
 
   window.closeBentoModal = function () {
-    const modal = document.getElementById('bento-modal');
-    if (!modal) return;
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-    document.body.style.overflow = '';
+    document.getElementById('bento-modal').close();
   };
 
   // --- Universal Image Lightbox Modal ---
@@ -398,217 +328,460 @@
     document.getElementById('image-modal-img').alt = title || 'Hardware Photo';
     document.getElementById('image-modal-title').textContent = title || '';
     document.getElementById('image-modal-caption').textContent = caption || '';
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    document.body.style.overflow = 'hidden';
+    modal.showModal();
   };
 
   window.closeImageLightbox = function () {
-    const modal = document.getElementById('image-modal');
-    if (!modal) return;
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-    document.body.style.overflow = '';
+    document.getElementById('image-modal').close();
   };
 
-  // Close modals on escape
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      window.closeBentoModal();
-      window.closeImageLightbox();
-    }
+  document.querySelectorAll('.project-dialog').forEach((dialog) => {
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
   });
 
-  // --- Embedded Code Studio Tabs & Copy ---
+  // Sketches from the linked revision, with the file headers omitted.
+  const sketchRevision = "https://github.com/PareshPrabhuraj/BIGHERO6IX/blob/d0cf0c14a004f201381e71e5d30955c2a1ec08d1/";
   const sketches = [
     {
-      name: "ESP32Potentiometer_Code.ino",
-      label: "Real-time gain tuning bank · IO1-IO4 (Standalone Test)",
-      code: `/* ============================================================
-   ESP32Potentiometer_Code.ino - Challenge 1A
-   4-potentiometer real-time tuning deck
-   IO1 (Kd) · IO2 (Ki) · IO3 (Kp) · IO4 (Speed)
-   ============================================================ */
+      path: 'ESP32Potentiometer_Code/ESP32Potentiometer_Code.ino',
+      code: String.raw`#include <Arduino.h>
 
-const uint8_t POTS[4] = {1, 2, 3, 4};   // ADC1 channels
+// Potentiometer pin definitions for Challenge 1A standalone bench test
+const int S_pin = 4;  // Speed potentiometer - analog pin IO4
+const int P_pin = 3;  // Proportional gain - analog pin IO3
+const int I_pin = 2;  // Integral gain - analog pin IO2
+const int D_pin = 1;  // Derivative gain - analog pin IO1
 
-float kd, ki, kp;
-int   speedPct;
+// Scaled values (0 to 100)
+int Sp = 0; // Speed scaling
+int kP = 0; // Proportional gain coefficient
+int kI = 0; // Integral gain coefficient
+int kD = 0; // Derivative gain coefficient
+
+// Helper to read and map analog ADC value (12-bit, 0-4095) to 0-100 scale
+int ReadPotentiometerHelper(int pin, int min_resolution, int max_resolution, int min_potentiometer, int max_potentiometer) {
+  int raw = analogRead(pin);
+  int mapped = map(raw, min_resolution, max_resolution, min_potentiometer, max_potentiometer);
+  return constrain(mapped, min_potentiometer, max_potentiometer);
+}
+
+// Reads all four potentiometers and maps them to 0-100 scale
+void ReadPotentiometers() {
+  Sp = ReadPotentiometerHelper(S_pin, 0, 4095, 0, 100);
+  kP = ReadPotentiometerHelper(P_pin, 0, 4095, 0, 100);
+  kI = ReadPotentiometerHelper(I_pin, 0, 4095, 0, 100);
+  kD = ReadPotentiometerHelper(D_pin, 0, 4095, 0, 100);
+}
+
+// Prints potentiometer values to the Serial Monitor
+void Print() {
+  Serial.print("Speed (IO4): ");
+  Serial.print(Sp);
+  Serial.print(" | Kp (IO3): ");
+  Serial.print(kP);
+  Serial.print(" | Ki (IO2): ");
+  Serial.print(kI);
+  Serial.print(" | Kd (IO1): ");
+  Serial.println(kD);
+
+  delay(200); // 200 ms pacing delay for readable serial monitor streaming
+}
 
 void setup() {
+  // Use 115200 baud for ESP32-S3 USB CDC serial communication
   Serial.begin(115200);
-  for (int i = 0; i < 4; i++) pinMode(POTS[i], INPUT);
 }
 
 void loop() {
-  /* raw 12-bit counts -> engineering units */
-  kd       = analogRead(POTS[0]) / 4095.0 * 40.0;   // derivative gain
-  ki       = analogRead(POTS[1]) / 4095.0 * 8.0;    // integral gain
-  kp       = analogRead(POTS[2]) / 4095.0 * 80.0;   // proportional gain
-  speedPct = (int)(analogRead(POTS[3]) / 4095.0 * 100.0);
-
-  Serial.printf("Kp=%.2f  Ki=%.2f  Kd=%.2f  Speed=%d%%\n",
-                kp, ki, kd, speedPct);
-
-  delay(100);   // 10 Hz serial print update
-}`
+  ReadPotentiometers();
+  Print();
+}`,
     },
     {
-      name: "ESP32Photoresistor_Code.ino",
-      label: "7-sensor LDR array normalization · IO1-IO7 (Standalone Test)",
-      code: `/* ============================================================
-   ESP32Photoresistor_Code.ino - Challenge 1B
-   7-channel photoresistor reflectance bar with per-sensor
-   normalization. 10k Ohm voltage dividers, 4 mm ride height.
-   ============================================================ */
+      path: 'ESP32Photoresistor_Code/ESP32Photoresistor_Code.ino',
+      code: String.raw`#include <Arduino.h>
 
-const uint8_t LDR[7] = {1, 2, 3, 4, 5, 6, 7};
-const int POSITION[7] = {-18, -12, -6, 0, 6, 12, 18};  // mm offsets
+// Photoresistor pin assignments (ESP32-S3 ADC1 pins IO1 through IO7)
+const int LDR_Pin[] = {1, 2, 3, 4, 5, 6, 7};
+const int totalPhotoResistors = sizeof(LDR_Pin) / sizeof(LDR_Pin[0]);
 
-int   blackRef[7];    // ADC count over black tape
-int   whiteRef[7];    // ADC count over white floor
-bool  calibrated = false;
+// Buffer for storing raw analog readings
+int LDR[totalPhotoResistors];
 
-void setup() {
-  Serial.begin(115200);
-  for (int i = 0; i < 7; i++) pinMode(LDR[i], INPUT);
+// Reads all 7 photoresistor voltage divider outputs
+void ReadPhotoResistors() {
+  for (int i = 0; i < totalPhotoResistors; i++) {
+    LDR[i] = analogRead(LDR_Pin[i]);
+    delay(2); // Short settling delay between ADC channel reads
+  }
 }
 
-void calibrate() {
-  for (int i = 0; i < 7; i++) {
-    blackRef[i] = 3400;    // measured over black electrical tape
-    whiteRef[i] = 420;     // measured over white poster board
-  }
-  calibrated = true;
-}
-
-void loop() {
-  if (!calibrated) { calibrate(); }
-
-  float s[7];
-  for (int i = 0; i < 7; i++) {
-    int raw = analogRead(LDR[i]);
-    s[i] = constrain((float)(raw - whiteRef[i]) / (blackRef[i] - whiteRef[i]), 0.0, 1.0);
-  }
-
-  Serial.print("BAR ");
-  for (int i = 0; i < 7; i++) {
-    Serial.printf("[%d]%d=%.2f  ", POSITION[i], LDR[i], s[i]);
+// Prints sensor readings to the Serial Monitor
+void Print() {
+  for (int i = 0; i < totalPhotoResistors; i++) {
+    Serial.print(LDR[i]);
+    Serial.print(" ");
   }
   Serial.println();
+  delay(200); // 200 ms pacing delay for readable serial monitor streaming
+}
 
-  delay(20);
-}`
+void setup() {
+  // Use 115200 baud for ESP32-S3 USB CDC serial communication
+  Serial.begin(115200);
+}
+
+void loop() {
+  ReadPhotoResistors();
+  Print();
+}`,
     },
     {
-      name: "ESP32Motor_Driver_Code.ino",
-      label: "L298N dual H-bridge motor driver · IO42/IO37 PWM, IO41/IO40/IO39/IO38 DIR",
-      code: `/* ============================================================
-   ESP32Motor_Driver_Code.ino - Challenge 1C
-   L298N dual H-bridge motor driver bring-up and verification
-   Left Motor: ENA=42, IN1=41, IN2=40
-   Right Motor: ENB=37, IN3=39, IN4=38
-   ============================================================ */
-
-#include <Arduino.h>
+      path: 'ESP32Motor_Driver_Code/ESP32Motor_Driver_Code.ino',
+      code: String.raw`#include <Arduino.h>
 #include <L298NX2.h>
 
 enum side {LEFT, RIGHT};
 
-// Left Motor (ENA, IN1, IN2), Right Motor (ENB, IN3, IN4)
-L298NX2 DriveMotors(42, 41, 40, 37, 39, 38);
+// Motor driver pin assignments
+//                  Left Motor     Right Motor
+L298NX2 DriveMotors(42, 41, 40,    37, 39, 38);
+//                  ENA, IN1, IN2, ENB, IN3, IN4
 
+// Initial test PWM speed (0 to 255)
 int speed = 75;
 
+// Commands a specified motor channel to rotate in a given direction at a given speed
 void runMotorAtSpeed(side _side, int speed) {
   if (_side == LEFT) {
     DriveMotors.setSpeedA(abs(speed));
-    if (speed > 0) DriveMotors.forwardA();
-    else DriveMotors.backwardA();
+    if (speed > 0) {
+      DriveMotors.forwardA();
+    } else {
+      DriveMotors.backwardA();
+    }
   }
   if (_side == RIGHT) {
     DriveMotors.setSpeedB(abs(speed));
-    if (speed > 0) DriveMotors.forwardB();
-    else DriveMotors.backwardB();
+    if (speed > 0) {
+      DriveMotors.forwardB();
+    } else {
+      DriveMotors.backwardB();
+    }
   }
 }
 
 void setup() {
-  delay(1500);  // Settling delay before motors spin up
+  // 1.5 second settling delay before motors spin up
+  delay(1500);
 }
 
 void loop() {
-  // Forward 3s
+  // Drive both motors forward for 3 seconds
   runMotorAtSpeed(LEFT, speed);
   runMotorAtSpeed(RIGHT, speed);
   delay(3000);
 
-  // Backward 3s
+  // Drive both motors backward for 3 seconds
   runMotorAtSpeed(LEFT, -speed);
   runMotorAtSpeed(RIGHT, -speed);
   delay(3000);
 
-  // Stop 3s
+  // Stop both motors for 3 seconds
   runMotorAtSpeed(LEFT, 0);
   runMotorAtSpeed(RIGHT, 0);
   delay(3000);
-}`
+}`,
     },
     {
-      name: "Updated_line_code.ino",
-      label: "Integrated PID line following control algorithm · IO8-IO2, IO10-IO13, IO46",
-      code: `/* ============================================================
-   Updated_line_code.ino - Challenge 2 & Track Run Firmware
-   UCSD ECE 5 Lab 4 Line Following Robot with PID Control
-   Team: Big Hero 6ix (Simar Singh, Gavin Huang, John Barojas, Paresh Prabhu Raj)
-   ============================================================ */
-
-#include <Arduino.h>
+      path: 'Updated_line_code.ino',
+      code: String.raw`#include <Arduino.h>
 #include <L298NX2.h>
 
-#define PRINTALLDATA   0   // 0 = untethered ~200 Hz track run, 1 = serial debug
-#define NOMINALSPEED  45   // Base motor speed to overcome gearbox deadband
+// Robot Settings
+#define PRINTALLDATA        1  // 0 for track run, 1 for serial debug
+#define NOMINALSPEED        45 // Base motor speed
 
-// Motor Driver: Left (ENA=42, IN1=41, IN2=40), Right (ENB=37, IN3=39, IN4=38)
+// Motor driver pins (Left: ENA, IN1, IN2 | Right: ENB, IN3, IN4)
 L298NX2 DriveMotors(42, 41, 40, 37, 39, 38);
+
 enum side {LEFT, RIGHT};
 
-// 7 Photoresistors from Left to Right looking from rear (IO8 down to IO2)
+// 7 photoresistors from left to right (IO8 to IO2)
 int LDR_Pin[] = {8, 7, 6, 5, 4, 3, 2};
 
-// Potentiometer Tuning Deck (IO10-IO13)
+// Potentiometer pins
 const int S_pin = 13; // Speed
-const int P_pin = 12; // Proportional (Kp)
-const int I_pin = 11; // Integral (Ki)
-const int D_pin = 10; // Derivative (Kd)
-const int led_Pins[] = {46}; // Calibration status LED
+const int P_pin = 12; // Proportional
+const int I_pin = 11; // Integral
+const int D_pin = 10; // Derivative
 
-int totalPhotoResistors = sizeof(LDR_Pin) / sizeof(LDR_Pin[0]);
-float Mn[20], Mx[20], LDRf[20];
+int led_Pins[] = {46}; // Calibration LED
+
+// Potentiometer readings
+int SpRead = 0;
+int kPRead = 0;
+int kIRead = 0;
+int kDRead = 0;
+
+// Calibration and sensor variables
+float Mn[20];
+float Mx[20];
+float LDRf[20];
 int LDR[20];
-int SpRead = 0, kPRead = 0, kIRead = 0, kDRead = 0;
-float error = 0, lasterror = 0, sumerror = 0, last_valid_error = 0;
-float kP = 0, kI = 0, kD = 0;
-int Turn = 0, M1P = 0, M2P = 0;
-int M1SpeedtoMotor = 0, M2SpeedtoMotor = 0;
+int rawPResistorData[20];
+int totalPhotoResistors = sizeof(LDR_Pin) / sizeof(LDR_Pin[0]);
+int numLEDs = sizeof(led_Pins) / sizeof(led_Pins[0]);
+int MxRead;
+float CriteriaForMax;
+int leftHighestPR, highestPResistor, rightHighestPR;
+float AveRead, WeightedAve;
 
-void runMotorAtSpeed(side _side, int speed) {
-  if (abs(speed) > 0 && abs(speed) < NOMINALSPEED) {
-    speed = (speed > 0) ? NOMINALSPEED : -NOMINALSPEED;
+// Motor control and PID variables
+int M1SpeedtoMotor, M2SpeedtoMotor;
+int Turn, M1P = 0, M2P = 0;
+float error = 0, lasterror = 0, sumerror = 0;
+float last_valid_error = 0;
+float kP, kI, kD;
+
+// Forward declarations
+void Calibrate();
+void CalibrateHelper(int numberOfMeasurements, boolean ifCalibratingBlack);
+void setLeds(int x);
+void ReadPotentiometers();
+int ReadPotentiometerHelper(int pin, int min_res, int max_res, int min_val, int max_val);
+void ReadPhotoResistors();
+void RunMotors();
+void runMotorAtSpeed(side _side, int speed);
+void CalcError();
+void PID_Turn();
+void Print();
+
+void setup() {
+#if PRINTALLDATA
+  Serial.begin(9600);
+#endif
+
+  for (int i = 0; i < numLEDs; i++) {
+    pinMode(led_Pins[i], OUTPUT);
   }
-  speed = constrain(speed, -255, 255);
-  if (_side == LEFT) {
-    DriveMotors.setSpeedA(abs(speed));
-    if (speed > 0) DriveMotors.forwardA();
-    else DriveMotors.backwardA();
+
+  runMotorAtSpeed(LEFT, 0);
+  runMotorAtSpeed(RIGHT, 0);
+
+  Calibrate();
+
+  ReadPotentiometers();
+}
+
+void loop() {
+  ReadPotentiometers();
+  ReadPhotoResistors();
+  CalcError();
+  PID_Turn();
+  RunMotors();
+
+#if PRINTALLDATA
+  Print();
+#else
+  delay(5);
+#endif
+}
+
+// Calibration routine
+void Calibrate() {
+  int numberOfMeasurements = 20;
+
+  CalibrateHelper(numberOfMeasurements, false); // White
+
+  setLeds(0);
+  delay(2000);
+
+  CalibrateHelper(numberOfMeasurements, true);  // Black
+
+#if PRINTALLDATA
+  Serial.print("White Vals: ");
+  for (int i = 0; i < totalPhotoResistors; i++) {
+    Serial.print(String(Mn[i]) + " ");
   }
-  if (_side == RIGHT) {
-    DriveMotors.setSpeedB(abs(speed));
-    if (speed > 0) DriveMotors.backwardB(); // Mirrored physical motor mounting
-    else DriveMotors.forwardB();
+  Serial.println();
+
+  Serial.print("Black Vals: ");
+  for (int i = 0; i < totalPhotoResistors; i++) {
+    Serial.print(String(Mx[i]) + " ");
+  }
+  Serial.println();
+
+  Serial.print("Delta Vals: ");
+  for (int i = 0; i < totalPhotoResistors; i++) {
+    Serial.print(String(Mx[i] - Mn[i]) + " ");
+  }
+  Serial.println();
+#endif
+
+  setLeds(1);
+  delay(1500);
+  setLeds(0);
+}
+
+void CalibrateHelper(int numberOfMeasurements, boolean ifCalibratingBlack) {
+#if PRINTALLDATA
+  if (ifCalibratingBlack)
+    Serial.println("\nCalibrating Black");
+  else
+    Serial.println("\nCalibrating White");
+#endif
+
+  for (int i = 0; i < 4; i++) {
+    setLeds(1);
+    delay(250);
+    setLeds(0);
+    delay(250);
+  }
+
+  setLeds(1);
+  delay(250);
+
+  for (int i = 0; i < numberOfMeasurements; i++) {
+    for (int pin = 0; pin < totalPhotoResistors; pin++) {
+      LDRf[pin] = LDRf[pin] + (float)analogRead(LDR_Pin[pin]);
+      delay(2);
+    }
+#if PRINTALLDATA
+    Serial.print(". ");
+#endif
+  }
+
+  for (int pin = 0; pin < totalPhotoResistors; pin++) {
+    if (ifCalibratingBlack) {
+      Mx[pin] = round(LDRf[pin] / (float)numberOfMeasurements);
+    } else {
+      Mn[pin] = round(LDRf[pin] / (float)numberOfMeasurements);
+    }
+    LDRf[pin] = 0.0;
+  }
+
+#if PRINTALLDATA
+  Serial.println(" Done!");
+#endif
+  setLeds(0);
+  delay(250);
+}
+
+void setLeds(int x) {
+  for (int i = 0; i < numLEDs; i++) {
+    digitalWrite(led_Pins[i], x);
   }
 }
 
+// Read potentiometers
+void ReadPotentiometers() {
+  SpRead = ReadPotentiometerHelper(S_pin, 0, 4095, 0, 100);
+  kPRead = ReadPotentiometerHelper(P_pin, 0, 4095, 0, 100);
+  kIRead = ReadPotentiometerHelper(I_pin, 0, 4095, 0, 100);
+  kDRead = ReadPotentiometerHelper(D_pin, 0, 4095, 0, 100);
+}
+
+int ReadPotentiometerHelper(int pin, int min_res, int max_res, int min_val, int max_val) {
+  return map(analogRead(pin), min_res, max_res, min_val, max_val);
+}
+
+// Read photoresistors and normalize
+void ReadPhotoResistors() {
+  for (int i = 0; i < totalPhotoResistors; i++) {
+    rawPResistorData[i] = analogRead(LDR_Pin[i]);
+    if (Mx[i] != Mn[i]) {
+      LDR[i] = map(rawPResistorData[i], Mn[i], Mx[i], 0, 100);
+    } else {
+      LDR[i] = 50;
+    }
+    LDR[i] = constrain(LDR[i], 0, 100);
+  }
+}
+
+// Drive motors
+void RunMotors() {
+  int leftTarget = NOMINALSPEED + SpRead + M1P;
+  int rightTarget = NOMINALSPEED + SpRead + M2P;
+
+  M1SpeedtoMotor = constrain(leftTarget, -255, 255);
+  M2SpeedtoMotor = constrain(rightTarget, -255, 255);
+
+  runMotorAtSpeed(LEFT, M1SpeedtoMotor);
+  runMotorAtSpeed(RIGHT, M2SpeedtoMotor);
+}
+
+void runMotorAtSpeed(side _side, int speed) {
+  int mag = abs(speed);
+  if (mag > 0 && mag < NOMINALSPEED) {
+    mag = NOMINALSPEED;
+  }
+  mag = min(mag, 255);
+
+  if (_side == LEFT) {
+    DriveMotors.setSpeedA(mag);
+    if (speed > 0)
+      DriveMotors.forwardA();
+    else if (speed < 0)
+      DriveMotors.backwardA();
+    else
+      DriveMotors.stopA();
+  }
+  if (_side == RIGHT) {
+    DriveMotors.setSpeedB(mag);
+    if (speed > 0)
+      DriveMotors.backwardB();
+    else if (speed < 0)
+      DriveMotors.forwardB();
+    else
+      DriveMotors.stopB();
+  }
+}
+
+// Calculate error from line sensor array
+void CalcError() {
+  MxRead = -99;
+  AveRead = 0.0;
+  for (int i = 0; i < totalPhotoResistors; i++) {
+    if (MxRead < LDR[i]) {
+      MxRead = LDR[i];
+      highestPResistor = i;
+    }
+    AveRead = AveRead + (float)LDR[i] / (float)totalPhotoResistors;
+  }
+
+  CriteriaForMax = 1.3;
+  if (MxRead > CriteriaForMax * AveRead && MxRead > 20) {
+    if (highestPResistor != 0)
+      leftHighestPR = highestPResistor - 1;
+    else
+      leftHighestPR = highestPResistor;
+
+    if (highestPResistor != totalPhotoResistors - 1)
+      rightHighestPR = highestPResistor + 1;
+    else
+      rightHighestPR = highestPResistor;
+
+    float numerator = (float)(LDR[leftHighestPR] * leftHighestPR) + (float)(LDR[highestPResistor] * highestPResistor) + (float)(LDR[rightHighestPR] * rightHighestPR);
+    float denominator = (float)LDR[leftHighestPR] + (float)LDR[highestPResistor] + (float)LDR[rightHighestPR];
+
+    if (denominator > 0) {
+      WeightedAve = numerator / denominator;
+      error = (WeightedAve - 3.0);
+      last_valid_error = error;
+    }
+  } else {
+    if (last_valid_error > 0) {
+      error = 3.0;
+    } else if (last_valid_error < 0) {
+      error = -3.0;
+    }
+  }
+}
+
+// PID steering controller
 void PID_Turn() {
   kP = (float)kPRead * 1.0;
   kI = (float)kIRead * 0.001;
@@ -642,26 +815,24 @@ void PID_Turn() {
   sumerror = sumerror + error;
 }
 
-void RunMotors() {
-  int leftTarget = NOMINALSPEED + SpRead + M1P;
-  int rightTarget = NOMINALSPEED + SpRead + M2P;
+// Telemetry output for debugging
+void Print() {
+  Serial.print(" Sp: " + String(SpRead) + " P: " + String(kP) + " I: " + String(kI) + " D: " + String(kD) + " PResistor Val: ");
 
-  M1SpeedtoMotor = constrain(leftTarget, -255, 255);
-  M2SpeedtoMotor = constrain(rightTarget, -255, 255);
+  for (int i = 0; i < totalPhotoResistors; i++) {
+    Serial.print(LDR[i]);
+    Serial.print(" ");
+  }
 
-  runMotorAtSpeed(LEFT, M1SpeedtoMotor);
-  runMotorAtSpeed(RIGHT, M2SpeedtoMotor);
-}
+  Serial.print(" Error: " + String(error));
+  Serial.println(" LMotor: " + String(M1SpeedtoMotor) + " RMotor: " + String(M2SpeedtoMotor));
 
-void loop() {
-  readPotentiometers();
-  readPhotoresistors();
-  calculateError();
-  PID_Turn();
-  RunMotors();
-  delay(5); // ~200 Hz deterministic control loop
-}`
-    }
+  setLeds(0);
+  delay(100);
+  setLeds(1);
+  delay(100);
+}`,
+    },
   ];
 
   let currentSketchIndex = 0;
@@ -676,30 +847,24 @@ void loop() {
   }
 
   window.selectSketchTab = function (idx) {
-    currentSketchIndex = idx;
     const sketch = sketches[idx];
+    if (!sketch) return;
+    currentSketchIndex = idx;
     document.querySelectorAll('[data-code-tab]').forEach((tab, i) => {
-      if (i === idx) {
-        tab.classList.add('bg-cyan/10', 'text-cyan', 'shadow-[inset_0_0_0_1px_rgba(0,240,255,0.3)]');
-        tab.classList.remove('text-mute');
-      } else {
-        tab.classList.remove('bg-cyan/10', 'text-cyan', 'shadow-[inset_0_0_0_1px_rgba(0,240,255,0.3)]');
-        tab.classList.add('text-mute');
-      }
+      tab.setAttribute('aria-pressed', String(i === idx));
     });
-
-    const title = document.getElementById('code-header-name');
-    const label = document.getElementById('code-header-label');
-    const code = document.getElementById('code-panel-body');
-
-    if (title) title.textContent = sketch.name;
-    if (label) label.textContent = sketch.label;
-    if (code) code.innerHTML = highlightCode(sketch.code);
+    document.getElementById('code-source').href = sketchRevision + sketch.path;
+    document.getElementById('code-panel-body').innerHTML = highlightCode(sketch.code);
+    document.querySelector('.code-scroll').scrollTo(0, 0);
   };
 
   window.copyCurrentCode = function () {
     const sketch = sketches[currentSketchIndex];
     if (!sketch) return;
+    if (!navigator.clipboard) {
+      showToast('Clipboard unavailable. Select the code to copy it.', 'error');
+      return;
+    }
     navigator.clipboard.writeText(sketch.code).then(() => {
       showToast('Source copied to clipboard', 'success');
     }).catch(() => {
@@ -707,6 +872,5 @@ void loop() {
     });
   };
 
-  // Initialize Code Studio Tab 0
   window.selectSketchTab(0);
 })();

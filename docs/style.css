@@ -3443,3 +3443,221 @@ input[type="range"].bh6-slider::-moz-range-thumb {
   .xl\:text-\[1\.85rem\] { font-size: 1.85rem; }
   .xl\:text-\[4\.75rem\] { font-size: 4.75rem; }
 }
+
+/* Project navigation and evidence previews */
+main, main section {
+  scroll-margin-top: 5.75rem;
+}
+
+:focus-visible {
+  outline: 2px solid #00f0ff;
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 110;
+  top: .75rem;
+  left: .75rem;
+  padding: .5rem .75rem;
+  transform: translateY(-150%);
+  background: #050507;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.section-menu-toggle {
+  padding: .55rem .75rem;
+  border: 1px solid #363c48;
+  border-radius: .65rem;
+  font-size: .85rem;
+}
+
+.section-menu {
+  position: absolute;
+  right: 1rem;
+  width: min(18rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 6rem);
+  overflow: auto;
+  padding: .5rem;
+  border: 1px solid #363c48;
+  border-radius: .8rem;
+  background: #10131a;
+}
+
+.robot-preview {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #363c48;
+  border-radius: 1rem;
+  background: #0b0d13;
+  text-align: left;
+}
+
+.robot-preview img {
+  display: block;
+  width: 100%;
+}
+
+.robot-preview span {
+  display: block;
+  padding: .7rem 1rem;
+  font-size: .85rem;
+  color: #aab5c5;
+}
+
+.robot-preview:hover span, .section-menu-toggle:hover, .site-footer a:hover {
+  color: #00f0ff;
+}
+
+.project-dialog {
+  margin: auto;
+  width: min(calc(100% - 2rem), 64rem);
+  max-height: 92dvh;
+  overflow: visible;
+  background: transparent;
+  color: inherit;
+}
+
+.project-dialog::backdrop {
+  background: rgb(5 5 7 / 86%);
+}
+
+body:has(.project-dialog[open]) {
+  overflow: hidden;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem 2rem;
+  width: min(100%, 80rem);
+  margin: auto;
+  padding: 1.5rem;
+  border-top: 1px solid #262b36;
+  font-size: .85rem;
+  color: #aab5c5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.scroll-smooth {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  header > nav.px-6, main .max-w-7xl.px-6 {
+    padding-inline: clamp(1rem, 4vw, 1.5rem);
+  }
+
+  .hero-layout {
+    gap: 2rem;
+  }
+
+  .hero-actions {
+    gap: .6rem;
+  }
+
+  .hero-actions a {
+    padding-inline: 1rem;
+  }
+}
+
+.code-viewer {
+  min-width: 0;
+  margin-top: 2rem;
+  overflow: hidden;
+  border: 1px solid #363c48;
+  border-radius: 1rem;
+  background: #090b10;
+}
+
+.code-tabs, .code-actions, .poster-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+.code-tabs, .code-actions {
+  padding: .65rem .8rem;
+  border-bottom: 1px solid #363c48;
+}
+
+.code-actions {
+  justify-content: space-between;
+  font-size: .85rem;
+}
+
+.code-tabs button, .code-actions button, .code-actions a {
+  padding: .5rem .7rem;
+  border-radius: .4rem;
+}
+
+.code-tabs button[aria-pressed="true"] {
+  background: #153139;
+  color: #b4f8ff;
+}
+
+.code-tabs button:hover, .code-actions a:hover, .code-actions button:hover {
+  background: #202835;
+}
+
+.code-scroll {
+  max-height: 28rem;
+  overflow: auto;
+  padding: 1rem;
+  color: #d1d7e1;
+  font-size: .83rem;
+  line-height: 1.65;
+}
+
+.poster-actions {
+  gap: .75rem;
+  margin-top: 1.25rem;
+}
+
+.poster-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: 1px solid #4a5261;
+  border-radius: .65rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.poster-actions .poster-open {
+  border-color: #82f5ff;
+  background: #82f5ff;
+  color: #090d13;
+}
+
+.poster-actions a:hover {
+  border-color: #d0fbff;
+}
+
+.poster-layout {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+@media (min-width: 900px) {
+  .poster-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
