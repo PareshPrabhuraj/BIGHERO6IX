@@ -115,6 +115,27 @@
     }
   });
 
+  const heroPhoto = document.getElementById('hero-photo');
+  const photoStage = heroPhoto.parentElement;
+  const tiltEnabled = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+
+  function resetPhotoTilt() {
+    heroPhoto.style.removeProperty('--photo-tilt-x');
+    heroPhoto.style.removeProperty('--photo-tilt-y');
+  }
+
+  photoStage.addEventListener('pointermove', (event) => {
+    if (!tiltEnabled.matches || event.pointerType !== 'mouse') return;
+    const { left, top, width, height } = photoStage.getBoundingClientRect();
+    const x = (event.clientX - left) / width - 0.5;
+    const y = (event.clientY - top) / height - 0.5;
+    heroPhoto.style.setProperty('--photo-tilt-x', `${-y * 10}deg`);
+    heroPhoto.style.setProperty('--photo-tilt-y', `${x * 10}deg`);
+  });
+
+  photoStage.addEventListener('pointerleave', resetPhotoTilt);
+  tiltEnabled.addEventListener('change', resetPhotoTilt);
+
   // --- Subsystem Prototyping Timeline Data & Controller ---
   const timelineData = [
     {

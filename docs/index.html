@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <title>Big Hero 6ix - Line Following ECE 5 Robot | UC San Diego ECE 5</title>
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body class="bg-carbon text-cream antialiased">
 
@@ -121,11 +121,13 @@
           </div>
         </div>
 
-        <button type="button" class="robot-preview" aria-haspopup="dialog"
-          onclick="openImageLightbox('images/robot_annotated.jpg', 'Annotated robot photo', 'Overhead view of the battery pack, drive wheels, ESP32-S3, gearmotors, L298N driver, and printed chassis.')">
-          <img id="main-robot-photo" src="images/robot_annotated.jpg" alt="Top view of the robot with labeled parts">
-          <span>Enlarge annotated photo</span>
-        </button>
+        <div class="hero-photo-stage">
+          <button type="button" class="robot-preview" id="hero-photo" aria-haspopup="dialog"
+            onclick="openImageLightbox('images/robot_annotated.jpg', 'Annotated robot photo', 'Overhead view of the battery pack, drive wheels, ESP32-S3, gearmotors, L298N driver, and printed chassis.')">
+            <img id="main-robot-photo" src="images/robot_annotated.jpg" alt="Top view of the robot with labeled parts">
+            <span>Enlarge annotated photo</span>
+          </button>
+        </div>
       </div>
 
     </section>
@@ -406,6 +408,10 @@
         </div>
 
         <div class="code-viewer">
+          <div class="code-titlebar">
+            <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="code-target">ESP32-S3 <span aria-hidden="true">·</span> Arduino C++</span>
+          </div>
           <div class="code-tabs" role="group" aria-label="Sketches">
             <button type="button" data-code-tab aria-pressed="true" onclick="selectSketchTab(0)">Tuning knobs</button>
             <button type="button" data-code-tab aria-pressed="false" onclick="selectSketchTab(1)">Line sensors</button>
@@ -535,6 +541,6 @@
       </div>
     </div>
   </dialog>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

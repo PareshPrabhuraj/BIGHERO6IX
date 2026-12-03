@@ -3665,3 +3665,83 @@ body:has(.project-dialog[open]) {
 .build-timeline {
   gap: clamp(1rem, 2.5vw, 2rem);
 }
+
+.hero-photo-stage {
+  min-width: 0;
+  perspective: 1200px;
+}
+
+.code-viewer {
+  box-shadow: 0 18px 45px rgb(0 0 0 / 28%);
+}
+
+.code-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 2.8rem;
+  padding: .65rem 1rem;
+  border-bottom: 1px solid #363c48;
+  background: #12161f;
+}
+
+.window-dots {
+  display: flex;
+  flex-shrink: 0;
+  gap: .45rem;
+}
+
+.window-dots span {
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  background: #ff5f56;
+}
+
+.window-dots span:nth-child(2) {
+  background: #ffbd2e;
+}
+
+.window-dots span:nth-child(3) {
+  background: #27c93f;
+}
+
+.code-target {
+  color: #aab5c5;
+  font-size: .75rem;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .robot-preview {
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  }
+
+  .robot-preview:hover {
+    transform: translateY(-2px);
+    border-color: #52959e;
+    box-shadow: 0 10px 35px rgb(0 240 255 / 9%);
+  }
+
+  #hero-photo:hover {
+    transform: rotateX(var(--photo-tilt-x, 0deg)) rotateY(var(--photo-tilt-y, 0deg));
+  }
+
+  #timeline-images button img {
+    transition: transform 350ms ease;
+  }
+
+  #timeline-images button:hover img {
+    transform: scale(1.04);
+  }
+
+  .code-tabs button, .code-actions a, .code-actions button {
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #timeline-images button img, #anatomy button img, #slides [role="button"] img {
+    transform: none !important;
+  }
+}
