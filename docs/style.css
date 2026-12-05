@@ -3754,3 +3754,23 @@ body:has(.project-dialog[open]) {
     transform: none !important;
   }
 }
+
+/* Missing utility classes used by competition and layout sections */
+.aspect-\[4\/5\] { aspect-ratio: 4 / 5; }
+.aspect-\[9\/16\] { aspect-ratio: 9 / 16; }
+.max-h-\[640px\] { max-height: 640px; }
+.mt-3\.5 { margin-top: 0.875rem; }
+.bg-cyan\/15 { background-color: rgb(0 240 255 / 0.15); }
+.to-\[\#08090D\] { --tw-gradient-to: #08090D var(--tw-gradient-to-position); }
+
+@media (min-width: 640px) {
+  .sm\:max-w-lg { max-width: 32rem; }
+  .sm\:px-4 { padding-left: 1rem; padding-right: 1rem; }
+}
+
+@media (min-width: 1024px) {
+  .lg\:p-12 { padding: 3rem; }
+  .lg\:pb-28 { padding-bottom: 7rem; }
+  .lg\:pt-36 { padding-top: 9rem; }
+}
+
