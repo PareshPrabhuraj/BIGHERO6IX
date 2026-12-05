@@ -19,12 +19,12 @@ Autonomous ESP32-S3 line-following robot and documentation website built by Team
 | **Left Motor (L298N)** | `IO42` (ENA), `IO41` (IN1), `IO40` (IN2) | PWM speed + direction logic |
 | **Right Motor (L298N)** | `IO37` (ENB), `IO39` (IN3), `IO38` (IN4) | PWM speed + direction logic |
 | **Photoresistors (LDR)** | `IO8, IO7, IO6, IO5, IO4, IO3, IO2` | Left-to-right 7-channel sensor array |
-| **Potentiometers** | `IO13` (Speed), `IO12` (Kp), `IO11` (Ki), `IO10` (Kd) | Real-time analog gain tuning deck |
+| **Potentiometers** | `IO13` (Speed), `IO12` (Kp), `IO11` (Ki), `IO10` (Kd) | Speed and PID controls |
 | **Indicator LED** | `IO46` | Calibration status indicator |
 
 ## Project Structure
 
-- `Updated_line_code.ino`: Latest team line-following PID sketch with updated steering signs and serial debug output
+- `Updated_line_code.ino`: Line-following sketch with updated steering signs and serial debug output
 - `Robot_LineFollower_Template/`: Base integrated PID line-following sketch
 - `ESP32Motor_Driver_Code/`: L298N motor driver direction and PWM spin test
 - `ESP32Photoresistor_Code/`: 7-LDR sensor array calibration test
@@ -39,13 +39,3 @@ Autonomous ESP32-S3 line-following robot and documentation website built by Team
 3. Install library dependency: **L298NX2** by Andrea Lombardo.
 4. Set `#define PRINTALLDATA 0` for untethered track runs (or `1` for Serial Monitor debugging at `115200` baud).
 5. Disconnect the battery 5V jumper before plugging in USB-C, then click Upload.
-
-## Previewing the Website Locally
-
-The documentation site under `docs/` is static HTML, CSS, and JavaScript with no build step required:
-
-```bash
-python3 -m http.server 8000 --directory docs
-```
-
-Then open `http://localhost:8000`.
