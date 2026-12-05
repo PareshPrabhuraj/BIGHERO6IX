@@ -1974,7 +1974,7 @@ video {
 }
 .text-mute {
   --tw-text-opacity: 1;
-  color: rgb(134 134 139 / var(--tw-text-opacity, 1));
+  color: rgb(158 158 167 / var(--tw-text-opacity, 1));
 }
 .text-red-400 {
   --tw-text-opacity: 1;
@@ -1987,7 +1987,7 @@ video {
   color: rgb(255 255 255 / 0.035);
 }
 .text-mute\/80 {
-  color: rgb(134 134 139 / 0.8);
+  color: rgb(158 158 167 / 0.8);
 }
 .underline-offset-4 {
   text-underline-offset: 4px;
@@ -2338,7 +2338,7 @@ input[type="range"].bh6-slider::-moz-range-thumb {
   font-weight: 500;
 }
 .placeholder\:text-mute\/50::placeholder {
-  color: rgb(134 134 139 / 0.5);
+  color: rgb(158 158 167 / 0.5);
 }
 .after\:absolute::after {
   content: var(--tw-content);
@@ -3596,12 +3596,17 @@ body:has(.project-dialog[open]) {
 
 .code-actions {
   justify-content: space-between;
-  font-size: .85rem;
+  font-size: .8rem;
 }
 
 .code-tabs button, .code-actions button, .code-actions a {
-  padding: .5rem .7rem;
-  border-radius: .4rem;
+  padding: .5rem .75rem;
+  border-radius: .45rem;
+  color: #aab5c5;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .02em;
 }
 
 .code-tabs button[aria-pressed="true"] {
@@ -3611,6 +3616,7 @@ body:has(.project-dialog[open]) {
 
 .code-tabs button:hover, .code-actions a:hover, .code-actions button:hover {
   background: #202835;
+  color: #f4f1ea;
 }
 
 .code-scroll {
@@ -3709,7 +3715,10 @@ body:has(.project-dialog[open]) {
 
 .code-target {
   color: #aab5c5;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .04em;
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

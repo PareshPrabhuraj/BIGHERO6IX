@@ -42,7 +42,7 @@
   // --- Navbar Scroll & Spy ---
   const header = document.querySelector('header');
   const navLinks = document.querySelectorAll('[data-nav-target]');
-  const sections = ['overview', 'video', 'timeline', 'anatomy', 'pid', 'slides', 'code', 'poster', 'team'];
+  const sections = ['overview', 'competition', 'timeline', 'video', 'anatomy', 'pid', 'slides', 'code', 'poster', 'team'];
 
   window.addEventListener('scroll', () => {
     if (window.scrollY > 20) {
@@ -146,7 +146,7 @@
         {
           src: "images/hardware/ch1a_pots_breadboard.png",
           title: "Breadboard",
-          desc: "4-potentiometer tuning deck wired to ESP32-S3 DevBoard on breadboard."
+          desc: "Four tuning knobs wired to the ESP32-S3 for the bench test."
         },
         {
           src: "images/hardware/ch1a_pots_schematic.png",
@@ -162,12 +162,12 @@
       images: [
         {
           src: "images/hardware/ch1b_ldr_breadboard.png",
-          title: "7-Sensor Breadboard Array",
-          desc: "7 photoresistors with 10k Ohm pull-down resistors wired to ESP32-S3 analog inputs."
+          title: "Line sensor breadboard",
+          desc: "Seven photoresistors and 10 kΩ pull-down resistors connect to the ESP32-S3 analog inputs."
         },
         {
           src: "images/hardware/ch1b_ldr_schematic.png",
-          title: "Sensor Array Schematic",
+          title: "Line sensor schematic",
           desc: "Wiring for the seven line sensors in the bench test."
         }
       ]
@@ -179,18 +179,18 @@
       images: [
         {
           src: "images/hardware/ch1c_l298n_wired.png",
-          title: "L298N Driver Interface",
-          desc: "L298N dual full-bridge motor driver wired to ESP32-S3 DevBoard."
+          title: "Motor driver wiring",
+          desc: "L298N motor driver wired to the ESP32-S3."
         },
         {
           src: "images/hardware/ch1c_tt_motors_glue.png",
-          title: "TT DC Gear Motors",
-          desc: "Yellow TT DC gear motors with hot glue strain relief on solder contacts."
+          title: "TT gearmotors",
+          desc: "Hot glue keeps the wires from pulling on the soldered terminals."
         },
         {
           src: "images/hardware/esp32_devboard_pinout.png",
-          title: "ESP32-S3 DevBoard Pinout",
-          desc: "Maker Studio DevBoard back silkscreen showing IO pin mapping."
+          title: "ESP32-S3 pin labels",
+          desc: "Pin labels printed on the back of the board."
         }
       ]
     },
@@ -201,8 +201,8 @@
       images: [
         {
           src: "images/hardware/ch1d_onshape_slot.png",
-          title: "ESP32 Mounting Slot CAD",
-          desc: "3D CAD model displaying the custom slot designed to hold the ESP32 board securely."
+          title: "ESP32 mounting slot",
+          desc: "The slot holds the ESP32-S3 on the chassis."
         },
         {
           src: "images/hardware/ch1d_onshape_beam.png",
@@ -218,13 +218,13 @@
       images: [
         {
           src: "images/real_robot_hero.jpg",
-          title: "Assembled Line Following Robot",
-          desc: "Two-wheel drive chassis with dual DC gear motors, front ball caster, 7-sensor comb, and breadboard circuit bays."
+          title: "Assembled robot",
+          desc: "Two gearmotors drive the wheels. The front caster supports the sensor end of the chassis."
         },
         {
           src: "images/slides/slide_2_objective.png",
-          title: "Lab 4 Presentation Slides",
-          desc: "ECE 5 Lab 4 presentation slides documenting our build challenges and line tracking goals."
+          title: "Lab 4 slides",
+          desc: "The project goals from our Lab 4 slides."
         }
       ]
     },
@@ -235,13 +235,13 @@
       images: [
         {
           src: "media/robot_line_following_poster.jpg",
-          title: "Track Run Video Frame",
-          desc: "Robot navigating the line course during Challenge 3 demonstration."
+          title: "Challenge 3 video frame",
+          desc: "The robot following the tape in the Challenge 3 demo."
         },
         {
           src: "images/real_robot_hero.jpg",
-          title: "Assembled Line Following Robot",
-          desc: "Two-wheel drive chassis with dual DC gear motors, front ball caster, 7-sensor comb, and breadboard circuit bays."
+          title: "Assembled robot",
+          desc: "Two gearmotors drive the wheels. The front caster supports the sensor end of the chassis."
         }
       ]
     }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050507">
-  <meta name="description" content="Big Hero 6ix - Line Following ECE 5 Robot designed and built for UC San Diego ECE 5: Making, Breaking, Hacking Stuff.">
+  <meta name="description" content="Team 50 built a line-following robot for UC San Diego ECE 5. See the build, PID settings, competition results, and final poster.">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <title>Big Hero 6ix - Line Following ECE 5 Robot | UC San Diego ECE 5</title>
-  <link rel="stylesheet" href="style.css?v=13">
+  <title>Big Hero 6ix | UC San Diego ECE 5</title>
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body class="bg-carbon text-cream antialiased">
 
@@ -51,8 +51,9 @@
 
       <!-- Desktop Nav Anchors: Floating Glass Pill with No-Wrap Links -->
       <div class="hidden items-center gap-1 xl:gap-2 lg:flex rounded-full border border-edge/80 bg-surface/75 p-1.5 backdrop-blur-xl shadow-lg shadow-black/30">
-        <a data-nav-target="video" href="#video" class="whitespace-nowrap rounded-full px-3.5 xl:px-4 py-1.5 font-mono text-[11px] xl:text-[11.5px] font-semibold tracking-wider transition-all duration-300 text-mute hover:text-cream hover:bg-white/[0.05]">Demo</a>
+        <a data-nav-target="competition" href="#competition" class="whitespace-nowrap rounded-full px-3.5 xl:px-4 py-1.5 font-mono text-[11px] xl:text-[11.5px] font-semibold tracking-wider transition-all duration-300 text-mute hover:text-cream hover:bg-white/[0.05]">Competition</a>
         <a data-nav-target="timeline" href="#timeline" class="whitespace-nowrap rounded-full px-3.5 xl:px-4 py-1.5 font-mono text-[11px] xl:text-[11.5px] font-semibold tracking-wider transition-all duration-300 text-mute hover:text-cream hover:bg-white/[0.05]">Timeline</a>
+        <a data-nav-target="video" href="#video" class="whitespace-nowrap rounded-full px-3.5 xl:px-4 py-1.5 font-mono text-[11px] xl:text-[11.5px] font-semibold tracking-wider transition-all duration-300 text-mute hover:text-cream hover:bg-white/[0.05]">Challenge 3</a>
         <a data-nav-target="pid" href="#pid" class="whitespace-nowrap rounded-full px-3.5 xl:px-4 py-1.5 font-mono text-[11px] xl:text-[11.5px] font-semibold tracking-wider transition-all duration-300 text-mute hover:text-cream hover:bg-white/[0.05]">Steering</a>
         <a data-nav-target="poster" href="#poster" class="whitespace-nowrap rounded-full px-3.5 xl:px-4 py-1.5 font-mono text-[11px] xl:text-[11.5px] font-semibold tracking-wider transition-all duration-300 text-mute hover:text-cream hover:bg-white/[0.05]">Poster</a>
       </div>
@@ -61,7 +62,7 @@
       <div class="flex shrink-0 items-center gap-3">
         <a href="https://github.com/pitchfork650/BIGHERO6IX" target="_blank" rel="noreferrer" class="hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-full border border-edge/80 bg-surface/80 px-4 py-2 font-mono text-[12px] font-semibold text-cream transition-all duration-300 hover:border-cyan/50 hover:glow-cyan">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
-          <span>GitHub Repo</span>
+          <span>GitHub</span>
         </a>
         <button id="mobile-menu-toggle" type="button" class="section-menu-toggle" aria-expanded="false" aria-controls="mobile-menu">Sections</button>
       </div>
@@ -70,16 +71,17 @@
     <!-- Mobile Menu Drawer -->
     <nav id="mobile-menu" class="section-menu hidden glass" aria-label="All sections">
       <a href="#overview" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Overview</a>
-      <a href="#video" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Demo</a>
+      <a href="#competition" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Competition</a>
       <a href="#timeline" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Build Timeline</a>
+      <a href="#video" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Challenge 3</a>
       <a href="#anatomy" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Hardware</a>
       <a href="#pid" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Steering</a>
       <a href="#slides" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Submission Slides</a>
       <a href="#code" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Firmware</a>
-      <a href="#poster" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Final Project Poster</a>
+      <a href="#poster" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Final project poster</a>
       <a href="#team" class="block w-full rounded-xl px-4 py-3 text-left font-mono text-[13px] font-semibold text-mute hover:bg-white/[0.04] hover:text-cyan transition-colors">Team</a>
       <a href="https://github.com/pitchfork650/BIGHERO6IX" target="_blank" rel="noreferrer" class="mt-4 flex items-center justify-center gap-2 rounded-xl border border-edge bg-surface px-4 py-3 font-mono text-sm font-semibold text-cream">
-        GitHub Repo
+        GitHub
       </a>
     </nav>
   </header>
@@ -110,9 +112,9 @@
           </p>
 
           <div class="hero-actions mt-10 flex flex-wrap items-center gap-4">
-            <a href="#video" class="group flex items-center gap-2.5 rounded-full bg-cyan px-7 py-3.5 text-sm font-bold text-carbon transition-all duration-300 hover:glow-cyan hover:brightness-110">
+            <a href="#competition" class="group flex items-center gap-2.5 rounded-full bg-cyan px-7 py-3.5 text-sm font-bold text-carbon transition-all duration-300 hover:glow-cyan hover:brightness-110">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              Watch the demo
+              Competition results and videos
             </a>
             <a href="#anatomy" class="flex items-center gap-2.5 rounded-full border border-edge bg-surface/70 px-7 py-3.5 text-sm font-semibold text-cream transition-all duration-300 hover:border-cyan/40 hover:text-cyan">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
@@ -123,38 +125,90 @@
 
         <div class="hero-photo-stage">
           <button type="button" class="robot-preview" id="hero-photo" aria-haspopup="dialog"
-            onclick="openImageLightbox('images/robot_annotated.jpg', 'Annotated robot photo', 'Overhead view of the battery pack, drive wheels, ESP32-S3, gearmotors, L298N driver, and printed chassis.')">
-            <img id="main-robot-photo" src="images/robot_annotated.jpg" alt="Top view of the robot with labeled parts">
-            <span>Enlarge annotated photo</span>
+            onclick="openImageLightbox('images/competition-robot.jpg', 'Competition robot', 'The ESP32-S3, tuning knobs, drive wheel, and printed chassis are labeled.')">
+            <img id="main-robot-photo" src="images/competition-robot.jpg" width="1450" height="816" alt="Final robot with labels for the ESP32-S3, tuning knobs, drive wheel, and printed chassis">
+            <span>Competition robot · enlarge photo</span>
           </button>
         </div>
       </div>
 
     </section>
 
-    <!-- CHALLENGE 3 VIDEO DEMONSTRATION SECTION -->
-    <section id="video" tabindex="-1" class="relative py-20 lg:py-28 border-t border-edge/60 bg-gradient-to-b from-carbon to-[#08090D]">
+    <section id="competition" tabindex="-1" class="relative border-t border-edge/60 py-20 lg:py-28">
       <div class="mx-auto max-w-7xl px-6 lg:px-10">
-        <div class="flex flex-col items-center text-center max-w-3xl mx-auto">
-          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl">Challenge 3 demo</h2>
+        <h2 class="text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-5xl">Final competition</h2>
+        <p class="mt-4 text-base text-mute"><time datetime="2026-12-04">December 4, 2026</time> · Team 50</p>
+
+        <div class="mt-8 max-w-3xl overflow-hidden rounded-2xl border border-edge">
+          <table class="w-full text-left text-sm">
+            <caption class="px-4 py-3 text-left text-base font-semibold text-cream">Official results · Noon section</caption>
+            <thead class="bg-surface text-cream">
+              <tr>
+                <th scope="col" class="px-4 py-3">Track</th>
+                <th scope="col" class="px-3 py-3">Rank</th>
+                <th scope="col" class="px-3 py-3">Result</th>
+              </tr>
+            </thead>
+            <tbody class="text-mute">
+              <tr class="border-t border-edge">
+                <th scope="row" class="px-4 py-3 font-medium">Drag Race</th>
+                <td class="px-3 py-3">4th</td>
+                <td class="px-3 py-3">9.75 s (bracket run)</td>
+              </tr>
+              <tr class="border-t border-edge">
+                <th scope="row" class="px-4 py-3 font-medium">Frequency Sweep</th>
+                <td class="px-3 py-3">11th</td>
+                <td class="px-3 py-3">Distance 4.25, time 25.5 s</td>
+              </tr>
+              <tr class="border-t border-edge">
+                <th scope="row" class="px-4 py-3 font-medium">Loop</th>
+                <td class="px-3 py-3">5th</td>
+                <td class="px-3 py-3">14 laps</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3 text-sm text-mute">Source: <a class="underline underline-offset-4 hover:text-cyan" href="https://piazza.com/class/mtaoqceq3cj3h6/post/216">ECE 5 competition rankings and scorecards</a>.</p>
+
+        <div class="mt-8 grid gap-6 md:grid-cols-3">
+          <figure class="card-surface overflow-hidden rounded-3xl border border-edge">
+            <video class="aspect-[4/5] w-full bg-black object-contain" controls playsinline preload="none"
+              aria-label="Drag Race competition video" poster="media/competition-drag-race.jpg">
+              <source src="media/competition-drag-race.mp4" type="video/mp4">
+              <a href="media/competition-drag-race.mp4">Download the Drag Race video</a>
+            </video>
+            <figcaption class="p-5">
+              <h3 class="text-lg font-bold text-cream">Drag Race</h3>
+              <p class="mt-2 text-sm leading-relaxed text-mute">Team 50 is the robot with the green chassis and yellow wheels.</p>
+            </figcaption>
+          </figure>
+          <figure class="card-surface overflow-hidden rounded-3xl border border-edge">
+            <video class="aspect-[4/5] w-full bg-black object-contain" controls playsinline preload="none"
+              aria-label="Frequency Sweep competition video" poster="media/competition-frequency-sweep.jpg">
+              <source src="media/competition-frequency-sweep.mp4" type="video/mp4">
+              <a href="media/competition-frequency-sweep.mp4">Download the Frequency Sweep video</a>
+            </video>
+            <figcaption class="p-5">
+              <h3 class="text-lg font-bold text-cream">Frequency Sweep</h3>
+            </figcaption>
+          </figure>
+          <figure class="card-surface overflow-hidden rounded-3xl border border-edge">
+            <video class="aspect-[4/5] w-full bg-black object-contain" controls playsinline preload="none"
+              aria-label="Loop competition video" poster="media/competition-loop.jpg">
+              <source src="media/competition-loop.mp4" type="video/mp4">
+              <a href="media/competition-loop.mp4">Download the Loop video</a>
+            </video>
+            <figcaption class="p-5">
+              <h3 class="text-lg font-bold text-cream">Loop</h3>
+            </figcaption>
+          </figure>
         </div>
 
-        <div class="mt-10 mx-auto max-w-md sm:max-w-lg">
-          <div class="grain relative overflow-hidden rounded-3xl border border-edge/80 bg-surface/90 shadow-2xl p-4 sm:p-5 transition-all duration-300 hover:border-cyan/40">
-            <div class="relative overflow-hidden rounded-2xl bg-black border border-edge/60 aspect-[9/16] max-h-[640px] flex items-center justify-center">
-              <video id="main-challenge-video" aria-label="Challenge 3 robot demonstration" class="h-full w-full object-contain" controls playsinline preload="metadata" poster="media/robot_line_following_poster.jpg">
-                <source src="media/robot_line_following.mp4" type="video/mp4">
-                Your browser does not support HTML5 video playback.
-              </video>
-            </div>
-            <div class="mt-3.5 text-center">
-              <a href="media/robot_line_following.mp4" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-mono text-[11.5px] text-mute transition-colors hover:text-cyan">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                Open the MP4
-              </a>
-            </div>
-          </div>
-        </div>
+        <figure class="mt-10 max-w-3xl">
+          <img src="images/competition-team.jpg" class="w-full rounded-2xl border border-edge" width="1500" height="1125" loading="lazy" decoding="async"
+            alt="All four Big Hero 6ix teammates holding the robot on competition day">
+          <figcaption class="mt-3 text-sm text-mute">Team 50 on competition day.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -236,6 +290,32 @@
       </div>
     </section>
 
+    <!-- CHALLENGE 3 VIDEO DEMONSTRATION SECTION -->
+    <section id="video" tabindex="-1" class="relative py-20 lg:py-28 border-t border-edge/60 bg-gradient-to-b from-carbon to-[#08090D]">
+      <div class="mx-auto max-w-7xl px-6 lg:px-10">
+        <div class="flex flex-col items-center text-center max-w-3xl mx-auto">
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl">Challenge 3 demo</h2>
+        </div>
+
+        <div class="mt-10 mx-auto max-w-md sm:max-w-lg">
+          <div class="grain relative overflow-hidden rounded-3xl border border-edge/80 bg-surface/90 shadow-2xl p-4 sm:p-5 transition-all duration-300 hover:border-cyan/40">
+            <div class="relative overflow-hidden rounded-2xl bg-black border border-edge/60 aspect-[9/16] max-h-[640px] flex items-center justify-center">
+              <video id="main-challenge-video" aria-label="Challenge 3 robot demonstration" class="h-full w-full object-contain" controls playsinline preload="metadata" poster="media/robot_line_following_poster.jpg">
+                <source src="media/robot_line_following.mp4" type="video/mp4">
+                Your browser does not support HTML5 video playback.
+              </video>
+            </div>
+            <div class="mt-3.5 text-center">
+              <a href="media/robot_line_following.mp4" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-mono text-[11.5px] text-mute transition-colors hover:text-cyan">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Open the MP4
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- HARDWARE ANATOMY BENTO GRID -->
     <section id="anatomy" tabindex="-1" class="relative py-20 lg:py-28">
       <div class="pointer-events-none absolute left-[-200px] top-1/3 h-[480px] w-[480px] rounded-full bg-cyan/[0.04] blur-[130px]"></div>
@@ -281,7 +361,7 @@
           <!-- Card 4: 4-Channel Analog Potentiometer Bank -->
           <button type="button" aria-haspopup="dialog" onclick="openBentoModal('pots')" class="card-surface group relative overflow-hidden rounded-3xl text-left md:col-span-7 flex flex-col justify-between border border-edge transition-all duration-300 hover:border-cyan/40 hover:glow-cyan">
             <div class="relative overflow-hidden h-80 sm:h-96 w-full bg-[#08090D] flex items-center justify-center p-6">
-              <img loading="lazy" decoding="async" src="images/hardware/ch1a_pots_breadboard.png" alt="4-Channel Tuning Deck" class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]">
+              <img loading="lazy" decoding="async" src="images/hardware/ch1a_pots_breadboard.png" alt="Breadboard with four tuning knobs" class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]">
             </div>
             <div class="relative border-t border-edge/60 bg-surface/90 p-7 sm:p-8">
               <h3 class="text-xl font-bold tracking-tight text-cream">Tuning knobs</h3>
@@ -322,18 +402,58 @@
           </div>
           <div class="card-surface rounded-3xl border border-edge p-7">
             <h3 class="mt-3 text-lg font-bold text-cream">Derivative (Kd)</h3>
-            <p class="mt-3 text-[13.5px] leading-relaxed text-mute">Responds to how quickly the robot moves toward or away from the tape. This helps steady the turns.</p>
+            <p class="mt-3 text-[13.5px] leading-relaxed text-mute">Responds to how fast the position error changes. It helps keep the robot from swinging back and forth across the tape.</p>
           </div>
         </div>
 
         <div class="mt-8 max-w-3xl">
-          <h3 class="text-lg font-bold text-cream">One tuning check</h3>
+          <h3 class="text-lg font-bold text-cream">Bench tuning</h3>
           <p class="mt-3 leading-relaxed text-mute">We used the Serial Monitor to see what the knobs were set to. In this check, the speed setting read 120, with Kp at 120, Ki at 0, and Kd at 11.8. With Ki at zero, the robot steered based on how far it was from the line and how quickly that error was changing.</p>
         </div>
 
         <div class="mt-8 max-w-3xl">
+          <h3 class="text-lg font-bold text-cream">Track tuning</h3>
+          <div class="mt-4 overflow-hidden rounded-2xl border border-edge">
+            <table class="w-full text-left text-sm">
+              <caption class="sr-only">Team 50’s recorded speed and PID settings by track</caption>
+              <thead class="bg-surface text-cream">
+                <tr>
+                  <th scope="col" class="px-3 py-3 sm:px-4">Track</th>
+                  <th scope="col" class="px-2 py-3 sm:px-4">Speed</th>
+                  <th scope="col" class="px-2 py-3 sm:px-4">Kp</th>
+                  <th scope="col" class="px-2 py-3 sm:px-4">Ki</th>
+                  <th scope="col" class="px-2 py-3 sm:px-4">Kd</th>
+                </tr>
+              </thead>
+              <tbody class="text-mute">
+                <tr class="border-t border-edge">
+                  <th scope="row" class="px-3 py-3 font-medium sm:px-4">Circuit (Loop)</th>
+                  <td class="px-2 py-3 sm:px-4">48</td>
+                  <td class="px-2 py-3 sm:px-4">45.60</td>
+                  <td class="px-2 py-3 sm:px-4">0</td>
+                  <td class="px-2 py-3 sm:px-4">6.0</td>
+                </tr>
+                <tr class="border-t border-edge">
+                  <th scope="row" class="px-3 py-3 font-medium sm:px-4">Frequency Sweep</th>
+                  <td class="px-2 py-3 sm:px-4">30</td>
+                  <td class="px-2 py-3 sm:px-4">80</td>
+                  <td class="px-2 py-3 sm:px-4">0</td>
+                  <td class="px-2 py-3 sm:px-4">4.0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-4 leading-relaxed text-mute">In three Circuit tests in a row, the robot stayed on the line until we stopped it at 15 laps. The Frequency Sweep worked best in our tests at a lower speed and a higher Kp. The lower speed gave the robot more time to steer through each bend, and the higher Kp made it turn harder for the same error. Both settings used Ki = 0, so steering came from the current error and how quickly it changed.</p>
+        </div>
+
+        <div class="mt-8 max-w-3xl">
+          <h3 class="text-lg font-bold text-cream">Competition-day firmware</h3>
+          <p class="mt-3 leading-relaxed text-mute">In the sketch we photographed on competition day, the nominal motor command was 250 and the maximum was 300. Serial debug output was off. The speed and PID knobs let us adjust the controller at the track.</p>
+        </div>
+
+        <div class="mt-8 max-w-3xl">
           <h3 class="text-lg font-bold text-cream">What we changed before competition</h3>
-          <p class="mt-3 leading-relaxed text-mute">Our fixed light cutoffs worked at one table, and shadows threw them off at another. We added a startup calibration with white paper and black tape so we could start with readings from the room we were in. We turned off debug printing for track runs after seeing the robot react late in corners. Tuning how hard it turned and how quickly it settled helped cut down the wobble. With more time, we’d change one knob at a time and log several runs on each track so we could see which changes actually helped.</p>
+          <p class="mt-3 leading-relaxed text-mute">The team switched from fixed light cutoffs to calibrating the sensors against white paper and black tape at startup. Turning off serial debug output helped the robot respond sooner in corners. The light shield dragged on the track board and slowed the robot down. With more time, the team would raise the shield just enough to clear the board and check that it still blocks stray light. After that, the team would run the same track several times, changing one knob at a time and recording the results.</p>
         </div>
       </div>
     </section>
@@ -374,7 +494,7 @@
               <img loading="lazy" decoding="async" src="images/slides/slide_3_ch1a_1b.png" alt="Slide 3: Challenges 1A and 1B" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
                           </div>
             <div class="p-6">
-              <h3 class="text-base font-bold text-cream">Potentiometers & Photoresistors</h3>
+              <h3 class="text-base font-bold text-cream">Potentiometers and photoresistors</h3>
               <p class="mt-2 text-xs text-mute leading-relaxed">Bench tests for the knobs and line sensors.</p>
             </div>
           </div>
@@ -385,8 +505,8 @@
               <img loading="lazy" decoding="async" src="images/slides/slide_4_ch1c.png" alt="Slide 4: Challenge 1C" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
                           </div>
             <div class="p-6">
-              <h3 class="text-base font-bold text-cream">Motor Driver & Gearmotors</h3>
-              <p class="mt-2 text-xs text-mute leading-relaxed">Separate 9V motor supply and strain relief</p>
+              <h3 class="text-base font-bold text-cream">Motor driver and gearmotors</h3>
+              <p class="mt-2 text-xs text-mute leading-relaxed">Separate 9 V motor supply and strain relief at the motor terminals.</p>
             </div>
           </div>
 
@@ -437,7 +557,7 @@
       <div class="mx-auto max-w-7xl px-6 lg:px-10">
         <div class="poster-layout">
           <div>
-            <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-5xl">Final Project Poster</h2>
+            <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-5xl">Final project poster</h2>
             <p class="mt-5 max-w-xl text-[15.5px] leading-relaxed text-mute">The 36 &times; 24 in. poster shows how we built and tested the robot and includes work from Labs 0 through 3.</p>
 
 
@@ -546,6 +666,6 @@
       </div>
     </div>
   </dialog>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>
