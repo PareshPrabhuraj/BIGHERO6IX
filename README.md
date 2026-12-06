@@ -4,6 +4,12 @@ ESP32-S3 line-following robot and project website for UC San Diego ECE 5 (Fall 2
 
 - **Website:** [https://pareshprabhuraj.github.io/BIGHERO6IX/](https://pareshprabhuraj.github.io/BIGHERO6IX/)
 
+## Competition Results (Team 50, Noon Section)
+
+- **Drag Race:** 4th place (9.75s)
+- **Frequency Sweep:** 11th place (distance 4.25, 25.5s; `S: 30, P: 80, I: 0, D: 4.0`)
+- **Circuit (Loop):** 5th place (14 official laps; `S: 48, P: 45.60, I: 0, D: 6.0`)
+
 ## Pinout (ESP32-S3)
 
 | Part | Pins | Notes |
