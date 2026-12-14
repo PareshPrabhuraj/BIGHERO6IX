@@ -304,19 +304,10 @@ void PID_Turn() {
   if (abs(error) < 0.2)
     sumerror = 0;
 
-  // Steering direction: turns toward line
-  if (Turn < 0) {
-    M1P = -Turn;
-    M2P = Turn;
-  }
-  else if (Turn > 0) {
-    M1P = -Turn;
-    M2P = Turn;
-  }
-  else {
-    M1P = 0;
-    M2P = 0;
-  }
+  // Signed differential steering: Turn > 0 turns left (M1P = -Turn, M2P = Turn),
+  // Turn < 0 turns right with symmetric opposite signs, and Turn == 0 gives (0, 0).
+  M1P = -Turn;
+  M2P = Turn;
 
   lasterror = error;
   sumerror = sumerror + error;
