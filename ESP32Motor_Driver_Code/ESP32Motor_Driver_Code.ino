@@ -13,9 +13,8 @@
 enum side {LEFT, RIGHT};
 
 // Motor driver pin assignments
-// Note: Lab 4 default test pins shown below. In the final robot assembly,
-// motor driver control pins are mapped to IO8-IO13 (ENA=8, IN1=9, IN2=10, IN3=11, IN4=12, ENB=13)
-// so pins IO1-IO7 remain dedicated to the 7 LDR sensor array.
+// Note: These pins match the final robot assembly (Updated_line_code.ino), leaving
+// IO8-IO2 dedicated to the 7 LDR sensor array and IO13-IO10 to the 4 potentiometers.
 //                  Left Motor     Right Motor
 L298NX2 DriveMotors(42, 41, 40,    37, 39, 38);
 //                  ENA, IN1, IN2, ENB, IN3, IN4

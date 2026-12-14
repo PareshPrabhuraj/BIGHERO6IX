@@ -6,8 +6,9 @@
  * Reads 4 rotary potentiometers on breadboard to verify analogRead scaling (0-100).
  * Pins used in standalone Challenge 1A test bench:
  *   Speed -> IO4, Kp -> IO3, Ki -> IO2, Kd -> IO1
- * Note: On the final integrated robot, these pots are moved to IO47, IO35, IO39, and IO42
- * so pins IO1-IO7 can be dedicated to the 7 photoresistors in the sensor comb.
+ * Note: On the final integrated robot (Updated_line_code.ino), these pots are mapped to
+ * Speed -> IO13, Kp -> IO12, Ki -> IO11, and Kd -> IO10 so pins IO8-IO2 can be dedicated
+ * to the 7 photoresistors in the sensor comb.
  */
 
 #include <Arduino.h>
